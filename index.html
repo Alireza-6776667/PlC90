@@ -5,13 +5,14 @@
 <title>شبیه‌ساز PLC به سبک LOGO</title>
 <meta name="claude:search" content="A browser-based function block diagram editor and simulator modeled on Siemens LOGO Soft Comfort, with the same block groups (Co constants and terminals, GF basic functions, SF special functions) and parameters, plus a built-in guide explaining every block. Includes live simulation, timing diagram, undo and redo, zoom, ready-made examples and Structured Text export.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#e9edf1;--card:#fff;--text:#14212b;--hint:#6b7a88;--acc:#1f6feb;--on:#1aa260;--wire:#9aa8b5;--line:#cfd7de;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#e9edf1;--card:#fff;--text:#14212b;--hint:#6b7a88;--acc:#1f6feb;--on:#1aa260;--wire:#9aa8b5;--line:#cfd7de;box-sizing:border-box;padding-top:calc(var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));padding-bottom:calc(var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom,0px)) + var(--tg-content-safe-area-inset-bottom,0px))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1820;--card:#18242e;--text:#e6edf3;--hint:#8a9bab;--acc:#58a6ff;--on:#3ddc84;--wire:#4b5b69;--line:#2a3945;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0f1820;--card:#18242e;--text:#e6edf3;--hint:#8a9bab;--acc:#58a6ff;--on:#3ddc84;--wire:#4b5b69;--line:#2a3945;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+html{height:100%;overscroll-behavior:none}
+body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none}
 button{font:inherit;font-size:13px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 header{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
@@ -349,6 +350,12 @@ pal();ub();
 if(window.innerWidth<700){$('tp').hidden=true;$('tg').classList.remove('on')}
 try{var o=JSON.parse(localStorage.getItem('plc-fbd3')||'null');if(o&&o.B&&o.B.length&&o.B.every(function(b){return T[b.t]})){B=o.B;W=o.W||[];nid=o.nid||99;draw();fit()}else loadEx(0)}catch(e){loadEx(0)}
 U=[];RD=[];ub();
+var TG=window.Telegram&&window.Telegram.WebApp;
+if(TG){var tr=function(f){try{f()}catch(e){}};
+ tr(function(){TG.ready()});tr(function(){TG.expand()});tr(function(){TG.disableVerticalSwipes()});
+ var ap=function(){tr(function(){document.documentElement.setAttribute('data-theme',TG.colorScheme==='dark'?'dark':'light')});tr(function(){var c=getComputedStyle(document.documentElement).getPropertyValue('--card').trim();TG.setHeaderColor(c);TG.setBackgroundColor(c);TG.setBottomBarColor(c)})};
+ ap();tr(function(){TG.onEvent('themeChanged',ap)});
+ ['safeAreaChanged','contentSafeAreaChanged','viewportChanged'].forEach(function(n){tr(function(){TG.onEvent(n,function(){tl()})})})}
 </script>
 </body>
 </html>
