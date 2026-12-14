@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>شبیه‌ساز PLC به سبک LOGO</title>
-<meta name="claude:search" content="A browser-based function block diagram editor and simulator modeled on Siemens LOGO Soft Comfort, with the same block groups (Co constants and terminals, GF basic functions, SF special functions) and parameters, plus a built-in guide explaining every block. Includes live simulation, timing diagram, undo and redo, zoom, ready-made examples and Structured Text export.">
+<meta name="claude:search" content="A browser-based function block diagram editor and simulator modeled on Siemens LOGO Soft Comfort with about 45 blocks in the same groups: Co terminals, GF basic functions, SF timers, relays, counters and analog functions including weekly and yearly timers. Live simulation with timing diagram, search, built-in guide, undo and redo, zoom, examples and Structured Text export.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -25,26 +25,30 @@ header{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(-
 .ib:disabled{opacity:.35;cursor:default}
 .runb{display:flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:19px;background:var(--on);border-color:var(--on);color:#fff;font-weight:700;flex:none}
 .runb.stop{background:#d64545;border-color:#d64545}
-.chip{font-size:12px;color:var(--hint);white-space:nowrap;margin-inline-start:4px}
-#mn{position:fixed;top:56px;inset-inline-end:10px;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;min-width:200px;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.chip{font-size:12px;color:var(--hint);white-space:nowrap;margin-inline-start:4px;cursor:pointer}
+#mn{position:fixed;top:calc(56px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));inset-inline-end:10px;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;min-width:200px;box-shadow:0 8px 28px rgba(0,0,0,.2)}
 #mn[hidden],#md[hidden],#tp[hidden],#insp[hidden]{display:none}
 #mn button{border:0;text-align:start;background:none;padding:10px 12px}
 #mn button:hover{background:var(--bg)}
 .dg{color:#d64545}
 .pal{flex:none;background:var(--card);border-bottom:1px solid var(--line);padding:6px 10px}
-.cats{display:flex;gap:4px;margin-bottom:6px;overflow-x:auto}
+.cats{display:flex;gap:4px;margin-bottom:6px;overflow-x:auto;align-items:center}
 .cats button{border-radius:16px;padding:5px 12px;font-size:12px;white-space:nowrap;flex:none}
 .cats button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.chips{display:flex;gap:6px;overflow-x:auto;direction:ltr;padding-bottom:2px}
+#sq{flex:none;width:110px;padding:6px 10px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--text);font:inherit;font-size:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;direction:ltr;padding-bottom:2px;min-height:34px}
 .chips button{font-weight:700;padding:6px 12px;flex:none}
+.chips .none{color:var(--hint);font-size:12px;align-self:center;direction:rtl}
 #ws{flex:1;min-height:170px;position:relative;overflow:hidden;touch-action:none;background:var(--card);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:20px 20px;direction:ltr}
 #cv{display:block;width:100%;height:100%}
-#insp{flex:none;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:8px 10px;background:var(--card);border-top:1px solid var(--line);font-size:13px;max-height:34vh;overflow:auto}
+#insp{flex:none;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:8px 10px;background:var(--card);border-top:1px solid var(--line);font-size:13px;max-height:36vh;overflow:auto}
 #insp .hl{flex-basis:100%;display:flex;gap:8px;align-items:center;line-height:1.7}
 #insp .hl span{flex:1;color:var(--hint)}
 #insp label{display:flex;align-items:center;gap:5px;white-space:nowrap}
 #insp input,#insp select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:13px}
-#insp input[type=number]{width:78px}#insp input[type=text]{width:100px}#insp input[type=range]{width:130px;padding:0}
+#insp input[type=number]{width:78px}#insp input[type=text]{width:100px}#insp input[type=range]{width:130px;padding:0}#insp input[type=time]{width:100px}
+#insp .dys{display:flex;gap:3px;flex-wrap:wrap}
+#insp .dys label{gap:2px;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:3px 6px}
 #tp{flex:none;max-height:170px;overflow:auto;background:var(--card);border-top:1px solid var(--line);padding:6px 8px;direction:ltr}
 #md{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:14px;z-index:40}
 .mb{background:var(--card);border-radius:16px;padding:16px;width:min(600px,100%);max-height:90vh;overflow:auto}
@@ -60,6 +64,8 @@ header{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(-
 .mb details>div{padding:0 0 10px;font-size:13px;line-height:1.9}
 .mb .tt{background:var(--bg);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:12px;color:var(--hint)}
 .mb code{background:var(--bg);border-radius:5px;padding:1px 6px;font-size:12px;direction:ltr;display:inline-block}
+.mb label{display:block;font-size:13px;margin:10px 0 4px}
+.mb input,.mb select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
 .bk{fill:var(--card);stroke:var(--hint);stroke-width:1.5}.bk.sel{stroke:var(--acc);stroke-width:3}.bk.hi{fill:var(--on);stroke:var(--on)}
 .w{fill:none;stroke:var(--wire);stroke-width:2.5}.w.on{stroke:var(--on)}.w.sl{stroke:var(--acc);stroke-dasharray:6 4}
 .wh{fill:none;stroke:transparent;stroke-width:16;cursor:pointer}
@@ -78,7 +84,7 @@ g[data-b]{cursor:grab}
 <header>
 <span class="ttl">شبیه‌ساز PLC</span>
 <button class="runb" id="run" data-a="run"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg><span>اجرا</span></button>
-<span class="chip" id="st">ویرایش</span>
+<span class="chip" id="st" data-a="clk" title="تنظیم ساعت شبیه‌ساز">ویرایش</span>
 <span class="sp"></span>
 <button class="ib" id="un" data-a="un" title="برگشت (Ctrl+Z)" aria-label="برگشت"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
 <button class="ib" id="rd" data-a="rd" title="تکرار (Ctrl+Y)" aria-label="تکرار"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
@@ -96,6 +102,7 @@ g[data-b]{cursor:grab}
 <button data-a="exs">🔰 مثال‌های آماده</button>
 <button data-a="io">💾 ذخیره و بازیابی پروژه</button>
 <button data-a="code">📄 خروجی کد (Structured Text)</button>
+<button data-a="clk">🕐 ساعت شبیه‌ساز</button>
 <button class="dg" data-a="clr">🧹 پاک‌کردن همه</button>
 </div>
 <div class="pal"><div class="cats" id="cats"></div><div class="chips" id="chips"></div></div>
@@ -104,58 +111,83 @@ g[data-b]{cursor:grab}
 <div id="tp"><canvas id="tc"></canvas></div>
 <div id="md" hidden><div class="mb"><h2 id="mt"></h2><div id="mc"></div></div></div>
 <script>
-var PD={Trg:'ماشه؛ ورودی شروع',R:'ریست',S:'ست',En:'فعال‌ساز',Inv:'وارونه‌کردن خروجی',Cnt:'پالس شمارش',Dir:'جهت (۰ بالا، ۱ پایین)',Ax:'ورودی آنالوگ X',Ay:'ورودی آنالوگ Y'};
-function tp(k,l,d,mn,st){return{k:k,l:l,d:d,mn:mn==null?.1:mn,st:st||.5}}
-var G4=['۱','۲','۳','۴'];
+var PD={Trg:'ماشه؛ ورودی شروع',R:'ریست',S:'ست',En:'فعال‌ساز',Inv:'وارونه‌کردن خروجی',Cnt:'پالس شمارش',Dir:'جهت (۰ بالا، ۱ پایین)',Ax:'ورودی آنالوگ X',Ay:'ورودی آنالوگ Y',A:'ورودی آنالوگ',Fre:'پالس فرکانسی',Ral:'ریست هشدار',S1:'بیت انتخاب ۱',S2:'بیت انتخاب ۲'};
+function tp(k,l,d,mn,st,mx){return{k:k,l:l,d:d,mn:mn==null?.1:mn,st:st||.5,mx:mx}}
+var G4=['۱','۲','۳','۴'],OPS=['+','-','*','/'];
+function tm(k,l,d){return{k:k,l:l,d:d,kind:'time'}}
 var T={
-IN:{s:'I',g:'co',fa:'ورودی دیجیتال',en:'Digital input',i:[],d:'کلید یا سنسور بیرونی؛ مقدارش ۰ یا ۱ است.',h:'مثل ترمینال ورودی LOGO (I1، I2، ...). وقتی «اجرا» فعاله روی بلوک بزن تا بین ۰ و ۱ عوض بشه، مثل زدن یک کلید یا دکمه.'},
-AIN:{s:'AI',g:'co',fa:'ورودی آنالوگ',en:'Analog input',i:[],d:'سنسور آنالوگ؛ مقدار ۰ تا ۱۰۰۰ (برابر ۰ تا ۱۰ ولت).',h:'مثل سنسور سطح، دما یا فشار. بلوک رو انتخاب کن تا اسلایدر مقدارش پایین صفحه بیاد. با بلوک‌های «مقایسه‌گر آنالوگ» و «آستانه‌ی آنالوگ» ازش استفاده کن.'},
-OUT:{s:'Q',g:'co',fa:'خروجی دیجیتال',en:'Digital output',i:[''],d:'رله یا لامپ خروجی.',h:'هر چیزی که به خروجی بخوای وصل کنی (موتور، چراغ، ...). وقتی ورودیش ۱ بشه لامپ روشن می‌شه.'},
-MK:{s:'M',g:'co',fa:'فلگ (حافظه‌ی داخلی)',en:'Flag (marker)',i:[''],d:'مقدار ورودی رو یک سیکل بعد نشون می‌ده.',h:'برای ذخیره‌ی وضعیت میانی یا برگردوندن یک خروجی به ورودی بلوک‌های قبلی (حلقه‌ی بازخورد). یک سیکل اسکن (۵۰ میلی‌ثانیه) تأخیر داره.'},
-HI:{s:'hi',g:'co',fa:'ثابت ۱',en:'Constant hi',i:[],d:'همیشه ۱.',h:'برای ورودی‌هایی که باید همیشه فعال باشن.'},
-LO:{s:'lo',g:'co',fa:'ثابت ۰',en:'Constant lo',i:[],d:'همیشه ۰.',h:'برای ورودی‌هایی که باید همیشه غیرفعال باشن.'},
-AND:{s:'AND',g:'gf',fa:'و',en:'AND',i:G4.slice(),df:1,d:'خروجی فقط وقتی ۱ می‌شه که همه‌ی ورودی‌های وصل‌شده ۱ باشن.',h:'تا ۴ ورودی دارد. ورودی وصل‌نشده خودکار ۱ حساب می‌شه، پس لازم نیست هر ۴ تا رو وصل کنی. مثال: موتور فقط وقتی روشن بشه که هم دکمه زده شده باشه هم دَرِ حفاظ بسته باشه.',tt:'همه ورودی‌ها ۱ ← خروجی ۱ · هر حالت دیگه ← ۰'},
-ANDE:{s:'AND↑',g:'gf',fa:'و با ارزیابی لبه',en:'AND with edge evaluation',i:G4.slice(),df:1,d:'مثل AND ولی فقط برای یک سیکل ۱ می‌شه، لحظه‌ای که همه‌ی ورودی‌ها تازه ۱ شدن.',h:'برای تبدیل یک حالت ماندگار به یک پالس کوتاه. ورودی وصل‌نشده ۱ حساب می‌شه.'},
-NAND:{s:'NAND',g:'gf',fa:'نقیض و',en:'NAND',i:G4.slice(),df:1,d:'عکس AND: فقط وقتی همه ۱ باشن خروجی ۰ می‌شه.',h:'تا ۴ ورودی؛ ورودی وصل‌نشده ۱ حساب می‌شه.',tt:'همه ورودی‌ها ۱ ← خروجی ۰ · هر حالت دیگه ← ۱'},
-NANDE:{s:'NAND↑',g:'gf',fa:'نقیض و با ارزیابی لبه',en:'NAND with edge evaluation',i:G4.slice(),df:1,d:'یک سیکل ۱ می‌شه، لحظه‌ای که حالت «همه ۱» تموم می‌شه.',h:'وقتی حداقل یکی از ورودی‌ها از ۱ به ۰ می‌ره و قبلش همه ۱ بودن، خروجی برای یک سیکل ۱ می‌شه.'},
-OR:{s:'OR',g:'gf',fa:'یا',en:'OR',i:G4.slice(),df:0,d:'اگه حداقل یکی از ورودی‌ها ۱ باشه خروجی ۱ می‌شه.',h:'تا ۴ ورودی؛ ورودی وصل‌نشده ۰ حساب می‌شه. مثال: چند دکمه که هر کدوم بتونه یه چراغ رو روشن کنه.',tt:'حداقل یک ورودی ۱ ← خروجی ۱ · همه ۰ ← ۰'},
-NOR:{s:'NOR',g:'gf',fa:'نقیض یا',en:'NOR',i:G4.slice(),df:0,d:'فقط وقتی همه‌ی ورودی‌ها ۰ باشن خروجی ۱ می‌شه.',h:'تا ۴ ورودی؛ ورودی وصل‌نشده ۰ حساب می‌شه.',tt:'همه ورودی‌ها ۰ ← خروجی ۱ · هر حالت دیگه ← ۰'},
-XOR:{s:'XOR',g:'gf',fa:'یای انحصاری',en:'XOR',i:['۱','۲'],df:0,d:'خروجی ۱ می‌شه اگه دو ورودی با هم فرق داشته باشن.',h:'مثال: چراغ راه‌پله با دو کلید در دو طرف (کلید دوراهه).',tt:'۰،۰ ← ۰ · ۰،۱ ← ۱ · ۱،۰ ← ۱ · ۱،۱ ← ۰'},
-NOT:{s:'NOT',g:'gf',fa:'نقیض',en:'NOT',i:[''],df:0,d:'مقدار ورودی رو برعکس می‌کنه.',h:'ورودی وصل‌نشده ۰ حساب می‌شه، پس خروجی ۱ می‌ده.',tt:'۰ ← ۱ · ۱ ← ۰'},
-TON:{s:'Ton',g:'sf',fa:'تأخیر در وصل',en:'On-delay',i:['Trg'],par:[tp('T','T · زمان (ثانیه)',3)],d:'وقتی Trg به مدت T ثانیه پیوسته ۱ بمونه، خروجی ۱ می‌شه.',h:'اگه Trg قبل از تموم شدن T قطع بشه، تایمر از اول شروع می‌کنه و خروجی هرگز ۱ نمی‌شه. وقتی Trg=۰ بشه خروجی هم فوراً ۰ می‌شه. مثال: راه‌اندازی ستاره-مثلث.'},
-TOF:{s:'Toff',g:'sf',fa:'تأخیر در قطع',en:'Off-delay',i:['Trg','R'],par:[tp('T','T · زمان (ثانیه)',3)],d:'با ۱ شدن Trg خروجی فوراً ۱ می‌شه و بعد از ۰ شدن Trg هنوز T ثانیه می‌مونه.',h:'اگه وسط شمارش دوباره Trg=۱ بشه، شمارش از اول انجام می‌شه. R=۱ خروجی رو فوراً ۰ می‌کنه. مثال: فن حمام که بعد از خاموش کردن چراغ چند دقیقه به کار ادامه می‌ده.'},
-TONOF:{s:'Ton/Toff',g:'sf',fa:'تأخیر در وصل و قطع',en:'On/Off-delay',i:['Trg'],par:[tp('TH','TH · تأخیر وصل (ثانیه)',3),tp('TL','TL · تأخیر قطع (ثانیه)',3)],d:'بعد از TH ثانیه ۱ بودن Trg خروجی ۱ می‌شه؛ بعد از ۰ شدن Trg، TL ثانیه دیگه می‌مونه.',h:'ترکیب دو بلوک قبلی. اگه Trg کمتر از TH ثانیه ۱ بمونه، خروجی اصلاً ۱ نمی‌شه.'},
-WIPE:{s:'Wipe',g:'sf',fa:'رله‌ی پالس‌محدود',en:'Wiping relay (pulse output)',i:['Trg'],par:[tp('T','T · حداکثر زمان (ثانیه)',3)],d:'تا وقتی Trg=۱ خروجی ۱ می‌مونه ولی حداکثر T ثانیه.',h:'اگه Trg کمتر از T ثانیه ۱ بمونه، خروجی هم همون‌قدر ۱ می‌مونه؛ اگه بیشتر، بعد از T ثانیه خروجی ۰ می‌شه حتی اگه دکمه هنوز نگه داشته شده باشه. مثال: بوق کوتاه.'},
-EWIPE:{s:'Wipe↑',g:'sf',fa:'رله‌ی پالس با لبه',en:'Edge-triggered wiping relay',i:['Trg','R'],par:[tp('T','T · طول پالس (ثانیه)',3)],d:'با هر لبه‌ی بالارونده‌ی Trg، خروجی دقیقاً T ثانیه ۱ می‌شه.',h:'مهم نیست دکمه تا کی نگه داشته بشه؛ طول پالس همیشه T ثانیه‌ست. R=۱ پالس رو فوراً قطع می‌کنه.'},
-ASYNC:{s:'Async',g:'sf',fa:'مولد پالس نامتقارن',en:'Asynchronous pulse generator',i:['En','Inv'],par:[tp('TH','TH · زمان ۱ (ثانیه)',1),tp('TL','TL · زمان ۰ (ثانیه)',1)],d:'تا وقتی En=۱ باشه، خروجی TH ثانیه ۱ و TL ثانیه ۰ می‌شه و تکرار می‌شه.',h:'Inv=۱ خروجی رو وارونه می‌کنه. مثال: چراغ چشمک‌زن.'},
-STAIR:{s:'Stair',g:'sf',fa:'کلید راه‌پله',en:'Stairwell lighting switch',i:['Trg'],par:[tp('T','T · زمان روشن (ثانیه)',5)],d:'با هر لبه‌ی Trg، خروجی T ثانیه ۱ می‌شه؛ زدن دوباره، زمان رو از اول شروع می‌کنه.',h:'بلوک اصلی LOGO قبل از خاموش شدن هشدار (چشمک) هم می‌ده که اینجا نیست.'},
-RS:{s:'RS',g:'sg',fa:'رله‌ی قفل‌شونده',en:'Latching relay',i:['S','R'],d:'پالس روی S خروجی رو ۱ می‌کنه و تا آمدن R همونطور می‌مونه.',h:'حافظه‌ی ساده. اگه S و R با هم ۱ باشن، R برتری داره. مثال: استارت و استاپ موتور با یک دکمه‌ی روشن و یک دکمه‌ی خاموش.'},
-PR:{s:'PR',g:'sg',fa:'رله‌ی ضربه‌ای',en:'Pulse relay',i:['Trg','S','R'],par:[{k:'Sel',l:'Sel · اولویت',d:'R',o:['R','S']}],d:'با هر پالس روی Trg خروجی برعکس می‌شه (روشن، خاموش، روشن، ...).',h:'مثل کلید پله‌ای. S خروجی رو ۱ و R آن رو ۰ می‌کنه. اگه هر دو ۱ باشن، Sel مشخص می‌کنه کدوم برتری داره.'},
-UDC:{s:'UP/DOWN',g:'sg',fa:'شمارنده‌ی بالا/پایین',en:'Up/down counter',i:['R','Cnt','Dir'],par:[tp('On','On · آستانه‌ی ۱',5,-999999,1),tp('Off','Off · آستانه‌ی ۰',5,-999999,1),tp('Start','Start · مقدار اولیه',0,-999999,1)],d:'هر پالس روی Cnt یکی می‌شمره؛ Dir=۰ بالا می‌شمره و Dir=۱ پایین.',h:'R=۱ شمارنده رو به مقدار Start برمی‌گردونه. خروجی وقتی شمارش به On رسید ۱ می‌شه و وقتی از Off کمتر شد ۰. (On و Off پیش‌فرض برابرن، یعنی یک آستانه‌ی ساده.) مثال: شمارش ماشین‌های پارکینگ.'},
-ACMP:{s:'Δ Analog',g:'sg',fa:'مقایسه‌گر آنالوگ',en:'Analog comparator',i:['Ax','Ay'],par:[tp('On','On · آستانه‌ی ۱',0,-99999,1),tp('Off','Off · آستانه‌ی ۰',0,-99999,1),tp('Gain','Gain · ضریب',1,-10,.1),tp('Offset','Offset · جابه‌جایی',0,-9999,1)],d:'تفاضل Ax منهای Ay رو با آستانه‌ها مقایسه می‌کنه.',h:'اول Gain و Offset روی هر ورودی اعمال می‌شه (مقدار×Gain+Offset). اگه تفاضل از On بیشتر بشه خروجی ۱ و اگه از Off کمتر یا مساوی بشه ۰ می‌شه. مثال: مقایسه‌ی دمای دو نقطه.'},
-ATH:{s:'An. Thr.',g:'sg',fa:'آستانه‌ی آنالوگ',en:'Analog threshold trigger',i:['Ax'],par:[tp('On','On · آستانه‌ی ۱',500,-99999,1),tp('Off','Off · آستانه‌ی ۰',300,-99999,1),tp('Gain','Gain · ضریب',1,-10,.1),tp('Offset','Offset · جابه‌جایی',0,-9999,1)],d:'مقدار Ax×Gain+Offset رو با دو آستانه مقایسه می‌کنه (هیسترزیس).',h:'اگه از On بیشتر بشه خروجی ۱ و اگه از Off کمتر یا مساوی بشه ۰؛ بین این دو، وضعیت قبلی حفظ می‌شه. مثال: ترموستات یا کنترل سطح مخزن.'}};
-var C=[['co','Co · ثابت‌ها و ترمینال‌ها',['IN','AIN','OUT','MK','HI','LO']],['gf','GF · توابع پایه',['AND','ANDE','NAND','NANDE','OR','NOR','XOR','NOT']],['sf','SF · زمان‌ها',['TON','TOF','TONOF','WIPE','EWIPE','ASYNC','STAIR']],['sg','SF · رله، شمارنده، آنالوگ',['RS','PR','UDC','ACMP','ATH']]];
+IN:{s:'I',fa:'ورودی دیجیتال',en:'Digital input',i:[],d:'کلید یا سنسور بیرونی؛ مقدارش ۰ یا ۱ است.',h:'مثل ترمینال ورودی LOGO. وقتی «اجرا» فعاله روی بلوک بزن تا بین ۰ و ۱ عوض بشه، مثل زدن یک کلید.'},
+CK:{s:'C',fa:'کلید جهت‌نما',en:'Cursor keys',i:[],d:'کلید جهت‌دار روی خود دستگاه LOGO؛ مثل ورودی دیجیتال عمل می‌کنه.',h:'روی بلوک بزن تا ۰ و ۱ بشه.'},
+FK:{s:'F',fa:'کلید تابعی',en:'Function keys',i:[],d:'کلید تابعی (F1 تا F4) خود دستگاه؛ مثل ورودی دیجیتال عمل می‌کنه.',h:'روی بلوک بزن تا ۰ و ۱ بشه.'},
+AIN:{s:'AI',fa:'ورودی آنالوگ',en:'Analog input',i:[],an:1,d:'سنسور آنالوگ؛ مقدار ۰ تا ۱۰۰۰ (برابر ۰ تا ۱۰ ولت).',h:'مثل سنسور سطح، دما یا فشار. بلوک رو انتخاب کن تا اسلایدر مقدارش پایین صفحه بیاد.'},
+OUT:{s:'Q',fa:'خروجی دیجیتال',en:'Digital output',i:[''],d:'رله یا لامپ خروجی؛ خودش هم خروجی داره و می‌شه به Q دیگه یا بلوک‌های بعدی وصلش کرد.',h:'هر چیزی که به خروجی بخوای وصل کنی. وقتی ورودیش ۱ بشه لامپ روشن می‌شه. در LOGO می‌شه از مقدار Q دوباره به‌عنوان ورودی استفاده کرد؛ اینجا هم همین‌طور.'},
+AOUT:{s:'AQ',fa:'خروجی آنالوگ',en:'Analog output',i:[''],an:1,d:'مقدار آنالوگ خروجی؛ مثل Q ولی برای عدد.',h:'برای نمایش یا فرستادن خروجی بلوک‌های آنالوگ (مثل PI یا تقویت‌کننده) به بیرون.'},
+MK:{s:'M',fa:'فلگ',en:'Flag',i:[''],d:'حافظه‌ی داخلی؛ مقدار ورودی رو یک سیکل بعد نشون می‌ده.',h:'برای ذخیره‌ی وضعیت میانی یا برگردوندن یک خروجی به ورودی بلوک‌های قبلی (حلقه‌ی بازخورد). یک سیکل اسکن (۵۰ میلی‌ثانیه) تأخیر داره.'},
+AMK:{s:'AM',fa:'فلگ آنالوگ',en:'Analog flag',i:[''],an:1,d:'مثل فلگ ولی برای مقدار آنالوگ.',h:'مقدار آنالوگ ورودی رو یک سیکل بعد نشون می‌ده.'},
+HI:{s:'hi',fa:'ثابت ۱',en:'Constant hi',i:[],d:'همیشه ۱.',h:'برای ورودی‌هایی که باید همیشه فعال باشن.'},
+LO:{s:'lo',fa:'ثابت ۰',en:'Constant lo',i:[],d:'همیشه ۰.',h:'برای ورودی‌هایی که باید همیشه غیرفعال باشن.'},
+AND:{s:'AND',fa:'و',en:'AND',i:G4.slice(),df:1,d:'خروجی فقط وقتی ۱ می‌شه که همه‌ی ورودی‌های وصل‌شده ۱ باشن.',h:'تا ۴ ورودی دارد. ورودی وصل‌نشده خودکار ۱ حساب می‌شه، پس لازم نیست هر ۴ تا رو وصل کنی. مثال: موتور فقط وقتی روشن بشه که هم دکمه زده شده باشه هم دَرِ حفاظ بسته باشه.',tt:'همه ورودی‌ها ۱ ← خروجی ۱ · هر حالت دیگه ← ۰'},
+ANDE:{s:'AND↑',fa:'و با ارزیابی لبه',en:'AND with edge evaluation',i:G4.slice(),df:1,d:'مثل AND ولی فقط برای یک سیکل ۱ می‌شه، لحظه‌ای که همه‌ی ورودی‌ها تازه ۱ شدن.',h:'برای تبدیل یک حالت ماندگار به یک پالس کوتاه. ورودی وصل‌نشده ۱ حساب می‌شه.'},
+NAND:{s:'NAND',fa:'نقیض و',en:'NAND',i:G4.slice(),df:1,d:'عکس AND: فقط وقتی همه ۱ باشن خروجی ۰ می‌شه.',h:'تا ۴ ورودی؛ ورودی وصل‌نشده ۱ حساب می‌شه.',tt:'همه ورودی‌ها ۱ ← خروجی ۰ · هر حالت دیگه ← ۱'},
+NANDE:{s:'NAND↑',fa:'نقیض و با ارزیابی لبه',en:'NAND with edge evaluation',i:G4.slice(),df:1,d:'یک سیکل ۱ می‌شه، لحظه‌ای که حالت «همه ۱» تموم می‌شه.',h:'وقتی حداقل یکی از ورودی‌ها از ۱ به ۰ می‌ره و قبلش همه ۱ بودن، خروجی برای یک سیکل ۱ می‌شه.'},
+OR:{s:'OR',fa:'یا',en:'OR',i:G4.slice(),df:0,d:'اگه حداقل یکی از ورودی‌ها ۱ باشه خروجی ۱ می‌شه.',h:'تا ۴ ورودی؛ ورودی وصل‌نشده ۰ حساب می‌شه. مثال: چند دکمه که هر کدوم بتونه یه چراغ رو روشن کنه.',tt:'حداقل یک ورودی ۱ ← خروجی ۱ · همه ۰ ← ۰'},
+NOR:{s:'NOR',fa:'نقیض یا',en:'NOR',i:G4.slice(),df:0,d:'فقط وقتی همه‌ی ورودی‌ها ۰ باشن خروجی ۱ می‌شه.',h:'تا ۴ ورودی؛ ورودی وصل‌نشده ۰ حساب می‌شه.',tt:'همه ورودی‌ها ۰ ← خروجی ۱ · هر حالت دیگه ← ۰'},
+XOR:{s:'XOR',fa:'یای انحصاری',en:'XOR',i:['۱','۲'],df:0,d:'خروجی ۱ می‌شه اگه دو ورودی با هم فرق داشته باشن.',h:'مثال: چراغ راه‌پله با دو کلید در دو طرف (کلید دوراهه).',tt:'۰،۰ ← ۰ · ۰،۱ ← ۱ · ۱،۰ ← ۱ · ۱،۱ ← ۰'},
+NOT:{s:'NOT',fa:'نقیض',en:'NOT',i:[''],df:0,d:'مقدار ورودی رو برعکس می‌کنه.',h:'ورودی وصل‌نشده ۰ حساب می‌شه، پس خروجی ۱ می‌ده.',tt:'۰ ← ۱ · ۱ ← ۰'},
+TON:{s:'Ton',fa:'تأخیر در وصل',en:'On-delay',i:['Trg'],par:[tp('T','T · زمان (ثانیه)',3)],d:'وقتی Trg به مدت T ثانیه پیوسته ۱ بمونه، خروجی ۱ می‌شه.',h:'اگه Trg قبل از تموم شدن T قطع بشه، تایمر از اول شروع می‌کنه. وقتی Trg=۰ بشه خروجی هم فوراً ۰ می‌شه. مثال: راه‌اندازی ستاره-مثلث.'},
+TOF:{s:'Toff',fa:'تأخیر در قطع',en:'Off-delay',i:['Trg','R'],par:[tp('T','T · زمان (ثانیه)',3)],d:'با ۱ شدن Trg خروجی فوراً ۱ می‌شه و بعد از ۰ شدن Trg هنوز T ثانیه می‌مونه.',h:'اگه وسط شمارش دوباره Trg=۱ بشه، شمارش از اول انجام می‌شه. R=۱ خروجی رو فوراً ۰ می‌کنه. مثال: فن حمام.'},
+TONOF:{s:'Ton/Toff',fa:'تأخیر در وصل و قطع',en:'On/Off-delay',i:['Trg'],par:[tp('TH','TH · تأخیر وصل (ثانیه)',3),tp('TL','TL · تأخیر قطع (ثانیه)',3)],d:'بعد از TH ثانیه ۱ بودن Trg خروجی ۱ می‌شه؛ بعد از ۰ شدن Trg، TL ثانیه دیگه می‌مونه.',h:'ترکیب دو بلوک قبلی. اگه Trg کمتر از TH ثانیه ۱ بمونه، خروجی اصلاً ۱ نمی‌شه.'},
+TONR:{s:'Ton ret.',fa:'تأخیر در وصل با حافظه',en:'Retentive on-delay',i:['Trg','R'],par:[tp('T','T · زمان (ثانیه)',5)],d:'زمان رو جمع می‌کنه: وقتی Trg=۱ زمان بالا می‌ره و وقتی ۰ می‌شه همونجا می‌مونه.',h:'وقتی مجموع زمان به T رسید خروجی ۱ می‌شه و تا آمدن R همونطور می‌مونه. مثال: شمارش مجموع ساعت کار یک دستگاه.'},
+WIPE:{s:'Wipe',fa:'رله‌ی پالس‌محدود',en:'Wiping relay (pulse output)',i:['Trg'],par:[tp('T','T · حداکثر زمان (ثانیه)',3)],d:'تا وقتی Trg=۱ خروجی ۱ می‌مونه ولی حداکثر T ثانیه.',h:'اگه دکمه بیشتر از T ثانیه نگه داشته بشه، خروجی بعد از T ثانیه ۰ می‌شه. مثال: بوق کوتاه.'},
+EWIPE:{s:'Wipe↑',fa:'رله‌ی پالس با لبه',en:'Edge-triggered wiping relay',i:['Trg','R'],par:[tp('T','T · طول پالس (ثانیه)',3)],d:'با هر لبه‌ی بالارونده‌ی Trg، خروجی دقیقاً T ثانیه ۱ می‌شه.',h:'مهم نیست دکمه تا کی نگه داشته بشه؛ طول پالس همیشه T ثانیه‌ست. R=۱ پالس رو فوراً قطع می‌کنه.'},
+ASYNC:{s:'Async',fa:'مولد پالس نامتقارن',en:'Asynchronous pulse generator',i:['En','Inv'],par:[tp('TH','TH · زمان ۱ (ثانیه)',1),tp('TL','TL · زمان ۰ (ثانیه)',1)],d:'تا وقتی En=۱ باشه، خروجی TH ثانیه ۱ و TL ثانیه ۰ می‌شه و تکرار می‌شه.',h:'Inv=۱ خروجی رو وارونه می‌کنه. مثال: چراغ چشمک‌زن.'},
+RND:{s:'Random',fa:'مولد تصادفی',en:'Random generator',i:['En'],par:[tp('TH','TH · حداکثر تأخیر وصل (ثانیه)',5),tp('TL','TL · حداکثر تأخیر قطع (ثانیه)',5)],d:'مثل تأخیر در وصل و قطع، ولی زمان‌ها هر بار تصادفی بین ۰ و حداکثر هستن.',h:'مثال: روشن و خاموش شدن چراغ‌ها در نبودن صاحب‌خونه تا طبیعی به نظر برسه.'},
+STAIR:{s:'Stair',fa:'کلید راه‌پله',en:'Stairwell lighting switch',i:['Trg'],par:[tp('T','T · زمان روشن (ثانیه)',5)],d:'با هر لبه‌ی Trg، خروجی T ثانیه ۱ می‌شه؛ زدن دوباره، زمان رو از اول شروع می‌کنه.',h:'بلوک اصلی LOGO قبل از خاموش شدن هشدار (چشمک) هم می‌ده که اینجا نیست.'},
+MFS:{s:'MFS',fa:'کلید چندکاره',en:'Multiple function switch',i:['Trg','R'],par:[tp('T','T · زمان روشن (ثانیه)',5),tp('TL','TL · حد فشار طولانی (ثانیه)',2)],d:'فشار کوتاه: خروجی T ثانیه روشن. فشار دوباره: خاموش. فشار طولانی: دائم روشن.',h:'R خروجی رو خاموش می‌کنه. نسخه‌ی اصلی LOGO هشدار قبل از خاموشی هم دارد که اینجا نیست.'},
+WEEK:{s:'Week',fa:'تایمر هفتگی',en:'Weekly timer',i:[],par:[{k:'D',l:'روزها',d:[1,1,1,1,1,1,1],kind:'days'},tm('On','ساعت روشن شدن',480),tm('Off','ساعت خاموش شدن',1080)],d:'در روزهای انتخاب‌شده، بین ساعت روشن و خاموش خروجی ۱ می‌شه.',h:'از ساعت مجازی شبیه‌ساز استفاده می‌کنه. روی نوشته‌ی کنار دکمه‌ی اجرا بزن (یا منوی ⋯) تا ساعت و سرعت رو تنظیم کنی؛ مثلاً سرعت ۶۰ برابر یعنی هر ثانیه یک دقیقه.'},
+YEAR:{s:'Year',fa:'تایمر سالانه',en:'Yearly timer',i:[],par:[tp('OM','ماه روشن شدن',6,1,1,12),tp('OD','روز روشن شدن',1,1,1,31),tp('FM','ماه خاموش شدن',9,1,1,12),tp('FD','روز خاموش شدن',1,1,1,31)],d:'بین دو تاریخ هر سال (میلادی) خروجی ۱ می‌شه.',h:'برای کارهای فصلی مثل آبیاری یا نور تزئینی. از ساعت مجازی شبیه‌ساز استفاده می‌کنه (سرعت‌های بالا برای دیدن تغییر روزها لازمه).'},
+RS:{s:'RS',fa:'رله‌ی قفل‌شونده',en:'Latching relay',i:['S','R'],d:'پالس روی S خروجی رو ۱ می‌کنه و تا آمدن R همونطور می‌مونه.',h:'حافظه‌ی ساده. اگه S و R با هم ۱ باشن، R برتری داره. مثال: استارت و استاپ موتور.'},
+PR:{s:'PR',fa:'رله‌ی ضربه‌ای',en:'Pulse relay',i:['Trg','S','R'],par:[{k:'Sel',l:'Sel · اولویت',d:'R',o:['R','S']}],d:'با هر پالس روی Trg خروجی برعکس می‌شه (روشن، خاموش، روشن، ...).',h:'مثل کلید پله‌ای. S خروجی رو ۱ و R آن رو ۰ می‌کنه. اگه هر دو ۱ باشن، Sel مشخص می‌کنه کدوم برتری داره.'},
+UDC:{s:'UP/DOWN',fa:'شمارنده‌ی بالا/پایین',en:'Up/down counter',i:['R','Cnt','Dir'],par:[tp('On','On · آستانه‌ی ۱',5,-999999,1),tp('Off','Off · آستانه‌ی ۰',5,-999999,1),tp('Start','Start · مقدار اولیه',0,-999999,1)],d:'هر پالس روی Cnt یکی می‌شمره؛ Dir=۰ بالا می‌شمره و Dir=۱ پایین.',h:'R=۱ شمارنده رو به Start برمی‌گردونه. خروجی وقتی شمارش به On رسید ۱ می‌شه و وقتی از Off کمتر شد ۰. مثال: شمارش ماشین‌های پارکینگ.'},
+HCNT:{s:'Hours',fa:'ساعت کارکرد',en:'Operating hours counter',i:['R','En','Ral'],par:[tp('MI','MI · فاصله‌ی سرویس (ثانیه)',20,1,1)],d:'زمان روشن بودن En رو جمع می‌کنه و وقتی به MI رسید خروجی ۱ می‌شه.',h:'برای یادآوری سرویس دوره‌ای. R شمارنده و خروجی رو صفر می‌کنه؛ Ral فقط هشدار رو پاک می‌کنه. (در LOGO واحد ساعته؛ اینجا برای دیدن نتیجه ثانیه‌ست.)'},
+FTH:{s:'Freq.',fa:'آستانه‌ی فرکانس',en:'Threshold trigger',i:['Fre'],par:[tp('On','On · آستانه‌ی ۱ (هرتز)',3,0,.5),tp('Off','Off · آستانه‌ی ۰ (هرتز)',1,0,.5),tp('G','G_T · زمان بازه (ثانیه)',2,.5,.5)],d:'تعداد پالس‌های ورودی در هر بازه رو می‌شمره و فرکانس رو با آستانه‌ها مقایسه می‌کنه.',h:'اگه فرکانس از On بیشتر بشه خروجی ۱ و اگه از Off کمتر یا مساوی بشه ۰ می‌شه. مثال: تشخیص سرعت چرخش با سنسور پالس.'},
+SOFT:{s:'Softkey',fa:'کلید نرم',en:'Softkey',i:['En'],dfs:[1],par:[{k:'Type',l:'نوع',d:'switch',o:['switch','pulse']}],d:'یک کلید روی صفحه (با لمس)؛ نوع switch ماندگار و pulse فقط یک لحظه ۱ می‌شه.',h:'تا وقتی En=۱ باشه کار می‌کنه (وصل‌نشده یعنی همیشه فعال). وقتی «اجرا» فعاله روی بلوک بزن.'},
+ATH:{s:'An. Thr.',fa:'آستانه‌ی آنالوگ',en:'Analog threshold trigger',i:['Ax'],par:[tp('On','On · آستانه‌ی ۱',500,-99999,1),tp('Off','Off · آستانه‌ی ۰',300,-99999,1),tp('Gain','Gain · ضریب',1,-10,.1),tp('Offset','Offset · جابه‌جایی',0,-9999,1)],d:'مقدار Ax×Gain+Offset رو با دو آستانه مقایسه می‌کنه (هیسترزیس).',h:'اگه از On بیشتر بشه خروجی ۱ و اگه از Off کمتر یا مساوی بشه ۰؛ بین این دو، وضعیت قبلی می‌مونه. مثال: ترموستات یا کنترل سطح مخزن.'},
+ACMP:{s:'Δ Analog',fa:'مقایسه‌گر آنالوگ',en:'Analog comparator',i:['Ax','Ay'],par:[tp('On','On · آستانه‌ی ۱',0,-99999,1),tp('Off','Off · آستانه‌ی ۰',0,-99999,1),tp('Gain','Gain · ضریب',1,-10,.1),tp('Offset','Offset · جابه‌جایی',0,-9999,1)],d:'تفاضل Ax منهای Ay رو با آستانه‌ها مقایسه می‌کنه.',h:'اول Gain و Offset روی هر ورودی اعمال می‌شه. اگه تفاضل از On بیشتر بشه خروجی ۱ و اگه از Off کمتر یا مساوی بشه ۰ می‌شه. مثال: مقایسه‌ی دمای دو نقطه.'},
+ADIFF:{s:'An. Diff',fa:'آستانه‌ی تغییرات آنالوگ',en:'Analog differential trigger',i:['Ax'],par:[tp('On','On · آستانه‌ی ۱',50,-99999,1),tp('Off','Off · آستانه‌ی ۰',0,-99999,1),tp('Dt','Δt · بازه‌ی نمونه‌برداری (ثانیه)',2,.1,.5),tp('Gain','Gain · ضریب',1,-10,.1),tp('Offset','Offset · جابه‌جایی',0,-9999,1)],d:'هر Δt ثانیه تغییر مقدار آنالوگ رو حساب می‌کنه و با آستانه‌ها می‌سنجه.',h:'اگه افزایش مقدار در یک بازه از On بیشتر بشه خروجی ۱ و اگه از Off کمتر یا مساوی بشه ۰ می‌شه. مثال: تشخیص تغییر ناگهانی دما.'},
+AMP:{s:'Amp',fa:'تقویت‌کننده‌ی آنالوگ',en:'Analog amplifier',i:['Ax'],an:1,par:[tp('Gain','Gain · ضریب',1,-10,.1),tp('Offset','Offset · جابه‌جایی',0,-9999,1)],d:'مقدار خروجی = Ax × Gain + Offset.',h:'برای تبدیل مقیاس سنسور (مثلاً ۰ تا ۱۰۰۰ به محدوده‌ی دلخواه).'},
+AMUX:{s:'An. Mux',fa:'مولتی‌پلکسر آنالوگ',en:'Analog multiplexer',i:['En','S1','S2'],dfs:[1,0,0],an:1,par:[tp('V1','V1',100,-99999,1),tp('V2','V2',200,-99999,1),tp('V3','V3',300,-99999,1),tp('V4','V4',400,-99999,1)],d:'بر اساس S1 و S2 یکی از چهار مقدار V1 تا V4 رو به خروجی می‌ده.',h:'S1 و S2 با هم یک عدد دودویی می‌سازن (۰۰ ← V1، ۱۰ ← V2، ۰۱ ← V3، ۱۱ ← V4). اگه En=۰ باشه خروجی ۰ است.'},
+AMATH:{s:'An. Math',fa:'محاسبات آنالوگ',en:'Analog math',i:['A','B','C','D'],an:1,par:[{k:'O1',l:'عمل اول',d:'+',o:OPS},{k:'O2',l:'عمل دوم',d:'+',o:OPS},{k:'O3',l:'عمل سوم',d:'+',o:OPS}],d:'یک محاسبه‌ی ریاضی روی تا ۴ مقدار: ((A ⊕ B) ⊕ C) ⊕ D.',h:'فقط ورودی‌های وصل‌شده در محاسبه می‌آن. عمل‌ها: جمع، تفریق، ضرب، تقسیم (تقسیم بر صفر ۰ می‌ده).'},
+AMM:{s:'Min/Max',fa:'کمینه و بیشینه',en:'Analog max/min',i:['En','R','Ax'],dfs:[1,0,0],an:1,par:[{k:'Mode',l:'حالت',d:'Max',o:['Max','Min']}],d:'بیشترین (یا کمترین) مقداری که Ax از زمان آخرین ریست دیده رو نگه می‌داره.',h:'R حافظه رو پاک می‌کنه. مثال: ثبت بیشترین دمای روز.'},
+AFILT:{s:'Filter',fa:'فیلتر آنالوگ',en:'Analog filter',i:['Ax'],an:1,par:[tp('N','N · تعداد نمونه',20,1,1)],d:'میانگین N مقدار آخر رو می‌ده تا نوسان سنسور صاف بشه.',h:'عدد بزرگ‌تر یعنی صاف‌تر ولی کندتر.'},
+PI:{s:'PI',fa:'کنترل‌کننده‌ی PI',en:'PI controller',i:['A','En'],dfs:[0,1],an:1,par:[tp('SP','SP · مقدار هدف',500,-99999,1),tp('Kc','Kc · ضریب تناسبی',1,-100,.1),tp('Ti','Ti · زمان انتگرال (ثانیه)',10,.1,1),tp('Min','Min · حداقل خروجی',0,-99999,1),tp('Max','Max · حداکثر خروجی',1000,-99999,1)],d:'خروجی رو طوری تنظیم می‌کنه که ورودی A به مقدار هدف SP برسه.',h:'خروجی = Kc×خطا + انتگرال خطا، که بین Min و Max محدود می‌شه. En=۰ خروجی رو روی Min می‌ذاره. نسخه‌ی ساده‌شده‌ی بلوک PI در LOGO.'},
+PWM:{s:'PWM',fa:'مدولاسیون پهنای پالس',en:'Pulse width modulator',i:['A'],par:[tp('Amin','Amin · حداقل ورودی',0,-99999,1),tp('Amax','Amax · حداکثر ورودی',1000,-99999,1),tp('Tp','Tp · پریود (ثانیه)',2,.2,.5)],d:'مقدار آنالوگ رو به نسبت زمانی روشن به خاموش تبدیل می‌کنه.',h:'اگه A در وسط بازه‌ی Amin تا Amax باشه، خروجی نصف هر پریود ۱ می‌شه.'}};
+var C=[['co','Co · ترمینال‌ها',['IN','AIN','OUT','AOUT','MK','AMK','CK','FK','HI','LO']],['gf','GF · منطق پایه',['AND','ANDE','NAND','NANDE','OR','NOR','XOR','NOT']],['sf','SF · زمان و ساعت',['TON','TOF','TONOF','TONR','WIPE','EWIPE','ASYNC','RND','STAIR','MFS','WEEK','YEAR']],['sg','SF · رله و شمارنده',['RS','PR','UDC','HCNT','FTH','SOFT']],['sa','SF · آنالوگ',['ATH','ACMP','ADIFF','AMP','AMUX','AMATH','AMM','AFILT','PI','PWM']]];
+var NP={IN:'I',CK:'C',FK:'F',AIN:'AI',OUT:'Q',AOUT:'AQ',MK:'M',AMK:'AM'};
 var EX=[
 {n:'استارت و استاپ موتور',d:'نگه‌دارنده با RS؛ ۳ ثانیه بعد از روشن شدن موتور، چراغ «Ready» روشن می‌شه.',b:[['IN',30,40,'Start'],['IN',30,130,'Stop'],['RS',190,70],['OUT',350,50,'Motor'],['TON',350,140,{T:3}],['OUT',520,150,'Ready']],w:[[1,3,0],[2,3,1],[3,4,0],[3,5,0],[5,6,0]]},
-{n:'چراغ راه‌پله',d:'با زدن دکمه، چراغ ۵ ثانیه روشن می‌مونه (Stairwell lighting switch).',b:[['IN',40,60,'Button'],['STAIR',200,50,{T:5}],['OUT',370,60,'Light']],w:[[1,2,0],[2,3,0]]},
+{n:'چراغ راه‌پله',d:'با زدن دکمه، چراغ ۵ ثانیه روشن می‌مونه.',b:[['IN',40,60,'Button'],['STAIR',200,50,{T:5}],['OUT',370,60,'Light']],w:[[1,2,0],[2,3,0]]},
 {n:'چراغ چشمک‌زن',d:'تا وقتی Enable روشنه، لامپ ۱ ثانیه روشن و ۱ ثانیه خاموش می‌شه.',b:[['IN',40,60,'Enable'],['ASYNC',200,50,{TH:1,TL:1}],['OUT',370,60,'Lamp']],w:[[1,2,0],[2,3,0]]},
 {n:'کلید تک‌دکمه‌ای',d:'هر بار زدن دکمه، لامپ برعکس می‌شه (Pulse relay).',b:[['IN',40,60,'Button'],['PR',200,50],['OUT',370,60,'Lamp']],w:[[1,2,0],[2,3,0]]},
 {n:'راه‌اندازی ستاره-مثلث',d:'اول کنتاکتور ستاره، بعد از ۵ ثانیه مثلث.',b:[['IN',30,40,'Start'],['IN',30,130,'Stop'],['RS',190,70],['OUT',360,20,'Main'],['TON',360,100,{T:5}],['NOT',520,110],['AND',640,90],['OUT',810,100,'Star'],['OUT',520,220,'Delta']],w:[[1,3,0],[2,3,1],[3,4,0],[3,5,0],[5,6,0],[3,7,0],[6,7,1],[7,8,0],[5,9,0]]},
 {n:'ظرفیت پارکینگ',d:'ورود +۱ و خروج −۱ (با Dir)؛ با ۳ ماشین چراغ «Full» روشن می‌شه.',b:[['IN',30,30,'Enter'],['IN',30,110,'Exit'],['IN',30,190,'Reset'],['OR',190,50],['UDC',350,100,{On:3,Off:3}],['OUT',540,110,'Full']],w:[[1,4,0],[2,4,1],[4,5,1],[2,5,2],[3,5,0],[5,6,0]]},
-{n:'پمپ آب با سطح مخزن',d:'زیر ۲۰۰ پمپ روشن و بالای ۸۰۰ خاموش (ورودی آنالوگ). بلوک Level رو انتخاب کن و اسلایدر رو تغییر بده. برای تشخیص «کم بودن»، Gain منفی استفاده شده.',b:[['AIN',20,100,500,'Level'],['ATH',190,20,{On:800,Off:700,Gain:-1,Offset:1000}],['ATH',190,170,{On:800,Off:700}],['RS',370,90],['OUT',530,100,'Pump']],w:[[1,2,0],[1,3,0],[2,4,0],[3,4,1],[4,5,0]]}];
-var B=[],W=[],nid=1,R={},H={},run=0,tm=0,U=[],RD=[],CB=null,cat='co';
+{n:'پمپ آب با سطح مخزن',d:'زیر ۲۰۰ پمپ روشن و بالای ۸۰۰ خاموش (ورودی آنالوگ). بلوک Level رو انتخاب کن و اسلایدر رو تغییر بده.',b:[['AIN',20,100,500,'Level'],['ATH',190,20,{On:800,Off:700,Gain:-1,Offset:1000}],['ATH',190,170,{On:800,Off:700}],['RS',370,90],['OUT',530,100,'Pump']],w:[[1,2,0],[1,3,0],[2,4,0],[3,4,1],[4,5,0]]},
+{n:'چراغ حیاط با تایمر هفتگی',d:'هر روز از ۱۸:۰۰ تا ۲۳:۰۰ روشن. ساعت شبیه‌ساز رو با زدن روی نوشته‌ی کنار دکمه‌ی اجرا تنظیم کن. خروجی Q هم به یک Q دوم وصله.',b:[['WEEK',40,60,{On:1080,Off:1380}],['OUT',240,70,'Yard'],['OUT',400,70,'Copy']],w:[[1,2,0],[2,3,0]]}];
+var B=[],W=[],nid=1,R={},H={},run=0,tmr=0,U=[],RD=[],CB=null,cat='co',CL={ms:Date.now(),spd:60,st:Date.now()};
 var S={sel:[],sw:-1,pend:0,drag:null,pan:null,mq:null,mm:0,dirty:0},V={x:30,y:30,z:1},PT={},pinch=null;
 var $=function(i){return document.getElementById(i)},cv=$('cv'),vp=$('vp'),ws=$('ws');
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function get(id){return B.find(function(b){return b.id===id})}
 function isSel(id){return S.sel.indexOf(id)>-1}
-function term(t){return t==='IN'||t==='OUT'||t==='AIN'||t==='MK'||t==='HI'||t==='LO'}
-function sz(b){var n=Math.max(T[b.t].i.length,1),t=b.t;return t==='AIN'?{w:104,h:36,n:n}:t==='HI'||t==='LO'?{w:56,h:32,n:n}:term(t)?{w:76,h:36,n:n}:{w:104,h:Math.max(50,24*n+16),n:n}}
+function isKey(t){return t==='IN'||t==='CK'||t==='FK'||t==='SOFT'}
+function term(t){return NP[t]!=null||t==='HI'||t==='LO'}
+function sz(b){var n=Math.max(T[b.t].i.length,1),t=b.t;return(t==='AIN'||t==='AOUT'||t==='AMK')?{w:108,h:36,n:n}:t==='HI'||t==='LO'?{w:56,h:32,n:n}:term(t)?{w:80,h:36,n:n}:{w:108,h:Math.max(50,24*n+16),n:n}}
 function pinO(b){var z=sz(b);return[b.x+z.w,b.y+z.h/2]}
 function pinI(b,j){var z=sz(b);return[b.x,b.y+z.h*(j+.5)/z.n]}
 function val(id){return R[id]?R[id].q:0}
-function inp(b,j,df){var w=W.find(function(x){return x.b===b.id&&x.k===j});return w?val(w.a):df}
-function defP(t){var p={};(T[t].par||[]).forEach(function(q){p[q.k]=q.d});return p}
+function wf(b,j){return W.find(function(x){return x.b===b.id&&x.k===j})}
+function inp(b,j,df){var w=wf(b,j);return w?val(w.a):df}
+function defP(t){var p={};(T[t].par||[]).forEach(function(q){p[q.k]=Array.isArray(q.d)?q.d.slice():q.d});return p}
 function snapJ(){return JSON.stringify({B:B,W:W,nid:nid})}
 function save(){try{localStorage.setItem('plc-fbd3',snapJ())}catch(e){}}
 function ub(){$('un').disabled=!U.length;$('rd').disabled=!RD.length}
@@ -163,43 +195,69 @@ function hist(){U.push(snapJ());if(U.length>80)U.shift();RD=[];ub()}
 function loadJ(j){var o=JSON.parse(j);B=o.B;W=o.W;nid=o.nid||99;S.sel=[];S.sw=-1;S.pend=0}
 function undo(){if(!U.length)return;RD.push(snapJ());loadJ(U.pop());save();draw();insp();ub()}
 function redo(){if(!RD.length)return;U.push(snapJ());loadJ(RD.pop());save();draw();insp();ub()}
-function scan(dt){B.forEach(function(b){var r=R[b.id]||(R[b.id]={q:0,t:0,t2:0,c:0,l:0,on:0,run:0,m:0}),P=b.P||{},d0=T[b.t],n=d0.i.length,x=[],i;
- for(i=0;i<n;i++)x.push(inp(b,i,d0.df||0));
+function mop(a,o,b){return o==='+'?a+b:o==='-'?a-b:o==='*'?a*b:(b?a/b:0)}
+function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
+function scan(dt){CL.ms+=dt*1000*CL.spd;var cd=new Date(CL.ms);
+ B.forEach(function(b){var r=R[b.id]||(R[b.id]={q:0,t:0,t2:0,c:0,l:0,on:0,run:0,m:0}),P=b.P||{},d0=T[b.t],n=d0.i.length,x=[],i;
+ for(i=0;i<n;i++)x.push(inp(b,i,d0.dfs&&d0.dfs[i]!=null?d0.dfs[i]:(d0.df||0)));
  var a=x[0]?1:0,c=x[1]?1:0,d=x[2]?1:0,g=x.every(function(v){return v})?1:0,o=x.some(function(v){return v})?1:0;
  switch(b.t){
- case'IN':r.q=b.v?1:0;break;case'AIN':r.q=b.v||0;break;case'HI':r.q=1;break;case'LO':r.q=0;break;case'OUT':r.q=a;break;
- case'MK':r.q=r.m||0;r.m=a;break;
+ case'IN':case'CK':case'FK':r.q=b.v?1:0;break;case'AIN':r.q=b.v||0;break;case'HI':r.q=1;break;case'LO':r.q=0;break;
+ case'OUT':r.q=a;break;case'AOUT':r.q=x[0];break;case'MK':r.q=r.m||0;r.m=a;break;case'AMK':r.q=r.m||0;r.m=x[0];break;
+ case'SOFT':if(P.Type==='pulse'&&b.v){if(r.p){b.v=0;r.p=0}else r.p=1}r.q=a&&b.v?1:0;break;
  case'AND':r.q=g;break;case'NAND':r.q=g?0:1;break;case'OR':r.q=o;break;case'NOR':r.q=o?0:1;break;case'XOR':r.q=a^c;break;case'NOT':r.q=a?0:1;break;
  case'ANDE':r.q=g&&!r.l?1:0;r.l=g;break;case'NANDE':r.q=!g&&r.l?1:0;r.l=g;break;
  case'TON':r.t=a?Math.min(r.t+dt,P.T):0;r.q=a&&r.t>=P.T?1:0;break;
  case'TOF':if(c){r.q=0;r.t=0}else if(a){r.q=1;r.t=0}else if(r.q){r.t+=dt;if(r.t>=P.T){r.q=0;r.t=0}}break;
  case'TONOF':if(a){r.t2=0;r.t=Math.min(r.t+dt,P.TH);if(r.t>=P.TH)r.q=1}else{r.t=0;if(r.q){r.t2+=dt;if(r.t2>=P.TL){r.q=0;r.t2=0}}}break;
+ case'TONR':if(c){r.t=0;r.q=0}else{if(a)r.t=Math.min(r.t+dt,P.T);if(r.t>=P.T)r.q=1}break;
  case'WIPE':if(a){if(!r.l)r.t=0;r.t+=dt;r.q=r.t<=P.T?1:0}else{r.t=0;r.q=0}r.l=a;break;
  case'EWIPE':if(c){r.run=0;r.q=0}else{if(a&&!r.l){r.run=1;r.t=0}if(r.run){r.t+=dt;r.q=1;if(r.t>=P.T){r.run=0;r.q=0}}else r.q=0}r.l=a;break;
  case'ASYNC':if(a){if(!r.l){r.on=1;r.t=0}r.t+=dt;if(r.on){if(r.t>=P.TH){r.on=0;r.t=0}}else if(r.t>=P.TL){r.on=1;r.t=0}r.q=(c?!r.on:r.on)?1:0}else{r.t=0;r.on=0;r.q=0}r.l=a;break;
+ case'RND':if(a&&!r.l){r.t=0;r.w=Math.random()*P.TH;r.mode=1}if(!a&&r.l){r.t=0;r.w=Math.random()*P.TL;r.mode=2}r.l=a;if(r.mode){r.t+=dt;if(r.t>=r.w){r.q=r.mode===1?1:0;r.mode=0}}break;
  case'STAIR':if(a&&!r.l){r.run=1;r.t=0}if(r.run){r.t+=dt;r.q=1;if(r.t>=P.T){r.run=0;r.q=0}}else r.q=0;r.l=a;break;
+ case'MFS':if(c){r.q=0;r.run=0}else{if(a&&!r.l){r.h=0;if(r.q){r.q=0;r.run=0;r.sk=1}else{r.q=1;r.run=1;r.t=0;r.sk=0}}if(a){r.h=(r.h||0)+dt;if(r.h>=P.TL&&r.q&&!r.sk)r.run=0}if(r.run){r.t+=dt;if(r.t>=P.T){r.q=0;r.run=0}}}r.l=a;break;
+ case'WEEK':var mn=cd.getHours()*60+cd.getMinutes();r.q=(P.D[cd.getDay()]&&P.On!==P.Off&&(P.On<P.Off?(mn>=P.On&&mn<P.Off):(mn>=P.On||mn<P.Off)))?1:0;break;
+ case'YEAR':var md=(cd.getMonth()+1)*100+cd.getDate(),yo=P.OM*100+P.OD,yf=P.FM*100+P.FD;r.q=(yo<=yf?(md>=yo&&md<yf):(md>=yo||md<yf))?1:0;break;
  case'RS':if(c)r.q=0;else if(a)r.q=1;break;
  case'PR':var tr=a&&!r.l;r.l=a;if(P.Sel==='S'){if(c)r.q=1;else if(d)r.q=0;else if(tr)r.q=r.q?0:1}else{if(d)r.q=0;else if(c)r.q=1;else if(tr)r.q=r.q?0:1}break;
  case'UDC':if(a)r.c=P.Start;else if(c&&!r.l)r.c+=d?-1:1;r.l=c;if(P.On<P.Off)r.q=(r.c>=P.On&&r.c<P.Off)?1:0;else r.q=r.c>=P.On?1:(r.c<P.Off?0:r.q);break;
+ case'HCNT':if(a){r.t=0;r.q=0}else{if(c)r.t+=dt;if(d){r.q=0;r.t=0}else if(r.t>=P.MI)r.q=1}break;
+ case'FTH':if(a&&!r.l)r.c++;r.l=a;r.t+=dt;if(r.t>=P.G){var f=r.c/P.G;if(f>P.On)r.q=1;else if(f<=P.Off)r.q=0;r.c=0;r.t=0}break;
+ case'ATH':var v=x[0]*P.Gain+P.Offset;if(v>P.On)r.q=1;else if(v<=P.Off)r.q=0;break;
  case'ACMP':var da=(x[0]*P.Gain+P.Offset)-(x[1]*P.Gain+P.Offset);if(da>P.On)r.q=1;else if(da<=P.Off)r.q=0;break;
- case'ATH':var v=x[0]*P.Gain+P.Offset;if(v>P.On)r.q=1;else if(v<=P.Off)r.q=0;break}
- if(b.t!=='AIN'){var h=H[b.id]||(H[b.id]=[]);h.push(r.q?1:0);if(h.length>600)h.shift()}})}
-function summ(b,r){var d=T[b.t],P=b.P||{};if(!d.par)return'';if(b.t==='UDC')return(run?r.c+' · ':'')+'On='+P.On;
- if(b.t==='PR')return'Sel='+P.Sel;if(b.t==='ACMP'||b.t==='ATH')return'On='+P.On+' Off='+P.Off;
- if(b.t==='TONOF'||b.t==='ASYNC')return P.TH+'s / '+P.TL+'s';
+ case'ADIFF':r.t+=dt;if(r.t>=P.Dt){var cu=x[0]*P.Gain+P.Offset,df=cu-(r.p==null?cu:r.p);r.p=cu;r.t=0;if(df>P.On)r.q=1;else if(df<=P.Off)r.q=0}break;
+ case'AMP':r.q=clamp(x[0]*P.Gain+P.Offset,-32768,32767);break;
+ case'AMUX':r.q=x[0]?P['V'+(1+(x[1]?1:0)+(x[2]?2:0))]:0;break;
+ case'AMATH':var mv=x[0];for(i=1;i<4;i++)if(wf(b,i))mv=mop(mv,P['O'+i],x[i]);r.q=mv;break;
+ case'AMM':if(x[1]){r.v=null;r.q=0}else if(x[0]){var xv=x[2];if(r.v==null||(P.Mode==='Max'?xv>r.v:xv<r.v))r.v=xv;r.q=r.v}break;
+ case'AFILT':r.buf=r.buf||[];r.buf.push(x[0]);while(r.buf.length>Math.max(1,P.N|0))r.buf.shift();r.q=r.buf.reduce(function(s,y){return s+y},0)/r.buf.length;break;
+ case'PI':if(x[1]){var er=P.SP-x[0];r.i=clamp((r.i||0)+(P.Ti>0?P.Kc*er*dt/P.Ti:0),P.Min,P.Max);r.q=clamp(P.Kc*er+r.i,P.Min,P.Max)}else{r.i=0;r.q=P.Min}break;
+ case'PWM':var du=clamp((x[0]-P.Amin)/((P.Amax-P.Amin)||1),0,1);r.t+=dt;if(r.t>=P.Tp)r.t-=P.Tp;r.q=r.t<du*P.Tp?1:0;break}
+ if(!d0.an){var h=H[b.id]||(H[b.id]=[]);h.push(r.q?1:0);if(h.length>600)h.shift()}})}
+function hmm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function summ(b,r){var d=T[b.t],P=b.P||{};if(!d.par)return d.an&&run?String(Math.round(r.q*10)/10):'';
+ switch(b.t){case'UDC':return(run?r.c+' · ':'')+'On='+P.On;case'PR':return'Sel='+P.Sel;case'SOFT':return P.Type;
+ case'WEEK':return hmm(P.On)+' → '+hmm(P.Off);case'YEAR':return P.OM+'/'+P.OD+' → '+P.FM+'/'+P.FD;
+ case'TONOF':case'ASYNC':case'RND':return P.TH+'s / '+P.TL+'s';
+ case'ATH':case'ACMP':case'ADIFF':return'On='+P.On+' Off='+P.Off;
+ case'AMP':return run?String(Math.round(r.q*10)/10):'×'+P.Gain+' +'+P.Offset;
+ case'AMM':return P.Mode+(run?' '+Math.round(r.q):'');case'PI':return'SP='+P.SP+(run?' → '+Math.round(r.q):'');case'AMATH':return P.O1+' '+P.O2+' '+P.O3+(run?' = '+Math.round(r.q*10)/10:'');
+ case'AMUX':return run?String(r.q):'V1..V4';case'AFILT':return'N='+P.N+(run?' = '+Math.round(r.q):'');case'PWM':return'Tp='+P.Tp+'s';case'FTH':return'On='+P.On+'Hz';case'HCNT':return(run?Math.floor(r.t)+' / ':'')+'MI='+P.MI}
  return(run&&r.t?r.t.toFixed(1)+' / ':'')+'T='+P.T+'s'}
-function bsvg(b){var d=T[b.t],z=sz(b),r=R[b.id]||{q:0,t:0,c:0},n=d.i.length,t=b.t,s;
- var g='<g data-b="'+b.id+'" transform="translate('+b.x+' '+b.y+')"><rect class="bk'+(isSel(b.id)?' sel':'')+(t==='IN'&&b.v?' hi':'')+'" width="'+z.w+'" height="'+z.h+'" rx="8"/>';
- if(t==='IN')g+='<text x="'+z.w/2+'" y="22" text-anchor="middle" style="'+(b.v?'fill:#fff;':'')+'font-weight:700">'+esc(b.n)+' = '+(b.v?1:0)+'</text>';
- else if(t==='AIN')g+='<text x="'+z.w/2+'" y="22" text-anchor="middle" style="font-weight:700">'+esc(b.n)+' = '+(b.v||0)+'</text>';
- else if(t==='OUT')g+='<text x="10" y="22" style="font-weight:700">'+esc(b.n)+'</text><circle class="lamp'+(r.q?' on':'')+'" cx="58" cy="18" r="9"/>';
- else if(t==='MK')g+='<text x="12" y="22" style="font-weight:700">'+esc(b.n)+'</text><circle class="lamp'+(r.q?' on':'')+'" cx="60" cy="18" r="5"/>';
- else if(t==='HI'||t==='LO')g+='<text x="'+z.w/2+'" y="21" text-anchor="middle" style="font-weight:700">'+d.s+'</text>';
- else{g+='<text x="'+z.w/2+'" y="17" text-anchor="middle" style="font-weight:700">'+d.s+'</text>';s=summ(b,r);
-  if(s)g+='<text x="'+z.w/2+'" y="'+(z.h-8)+'" text-anchor="middle" class="sm">'+s+'</text>';
+function bsvg(b){var d=T[b.t],z=sz(b),r=R[b.id]||{q:0,t:0,c:0},n=d.i.length,t=b.t,s,w2=z.w/2;
+ var g='<g data-b="'+b.id+'" transform="translate('+b.x+' '+b.y+')"><rect class="bk'+(isSel(b.id)?' sel':'')+(isKey(t)&&t!=='SOFT'&&b.v?' hi':'')+'" width="'+z.w+'" height="'+z.h+'" rx="8"/>';
+ if(t==='IN'||t==='CK'||t==='FK')g+='<text x="'+w2+'" y="22" text-anchor="middle" style="'+(b.v?'fill:#fff;':'')+'font-weight:700">'+esc(b.n)+' = '+(b.v?1:0)+'</text>';
+ else if(t==='AIN')g+='<text x="'+w2+'" y="22" text-anchor="middle" style="font-weight:700">'+esc(b.n)+' = '+(b.v||0)+'</text>';
+ else if(t==='AOUT'||t==='AMK')g+='<text x="'+w2+'" y="22" text-anchor="middle" style="font-weight:700">'+esc(b.n)+' = '+(Math.round(r.q*10)/10)+'</text>';
+ else if(t==='OUT')g+='<text x="10" y="22" style="font-weight:700">'+esc(b.n)+'</text><circle class="lamp'+(r.q?' on':'')+'" cx="60" cy="18" r="9"/>';
+ else if(t==='MK')g+='<text x="12" y="22" style="font-weight:700">'+esc(b.n)+'</text><circle class="lamp'+(r.q?' on':'')+'" cx="62" cy="18" r="5"/>';
+ else if(t==='HI'||t==='LO')g+='<text x="'+w2+'" y="21" text-anchor="middle" style="font-weight:700">'+d.s+'</text>';
+ else{g+='<text x="'+w2+'" y="17" text-anchor="middle" style="font-weight:700">'+d.s+(t==='SOFT'?' '+(b.v?'●':'○'):'')+'</text>';s=summ(b,r);
+  if(s)g+='<text x="'+w2+'" y="'+(z.h-8)+'" text-anchor="middle" class="sm">'+s+'</text>';
   d.i.forEach(function(l,j){g+='<text x="9" y="'+(z.h*(j+.5)/n+4)+'" class="sm">'+l+'</text>'})}
  d.i.forEach(function(l,j){var y=z.h*(j+.5)/n;g+='<circle class="pin" cx="0" cy="'+y+'" r="5"/><circle class="ph" data-pin="i:'+b.id+':'+j+'" cx="0" cy="'+y+'" r="13"/>'});
- if(t!=='OUT')g+='<circle class="pin'+(r.q?' on':'')+(S.pend===b.id?' pd':'')+'" cx="'+z.w+'" cy="'+z.h/2+'" r="5"/><circle class="ph" data-pin="o:'+b.id+'" cx="'+z.w+'" cy="'+z.h/2+'" r="13"/>';
+ g+='<circle class="pin'+(r.q?' on':'')+(S.pend===b.id?' pd':'')+'" cx="'+z.w+'" cy="'+z.h/2+'" r="5"/><circle class="ph" data-pin="o:'+b.id+'" cx="'+z.w+'" cy="'+z.h/2+'" r="13"/>';
  return g+'</g>'}
 function draw(){var s='';
  W.forEach(function(w,i){var a=get(w.a),b=get(w.b);if(!a||!b)return;var p=pinO(a),q=pinI(b,w.k),d='M'+p[0]+' '+p[1]+'C'+(p[0]+50)+' '+p[1]+','+(q[0]-50)+' '+q[1]+','+q[0]+' '+q[1];
@@ -208,38 +266,45 @@ function draw(){var s='';
  if(S.mq){var m=S.mq;s+='<rect class="mq" x="'+Math.min(m.x0,m.x1)+'" y="'+Math.min(m.y0,m.y1)+'" width="'+Math.abs(m.x1-m.x0)+'" height="'+Math.abs(m.y1-m.y0)+'"/>'}
  vp.innerHTML=s;view()}
 function view(){vp.setAttribute('transform','translate('+V.x+' '+V.y+') scale('+V.z+')');ws.style.backgroundSize=(20*V.z)+'px '+(20*V.z)+'px';ws.style.backgroundPosition=V.x+'px '+V.y+'px'}
+var DN=['ش','ی','د','س','چ','پ','ج'],DI=[6,0,1,2,3,4,5];
 function insp(){var e=$('insp'),n=S.sel.length,h='';
  if(S.sw>=0)h='<span>سیم انتخاب شده</span><span class="sp"></span><button class="dg" data-a="del">🗑 حذف</button>';
  else if(n===1&&get(S.sel[0])){var b=get(S.sel[0]),d=T[b.t];
   h='<div class="hl"><b>'+d.s+'</b><span>'+d.fa+': '+d.d+'</span><button data-a="gd" data-t="'+b.t+'">راهنمای کامل</button></div>';
-  if(b.t==='IN'||b.t==='OUT'||b.t==='AIN'||b.t==='MK')h+='<label>نام <input type="text" data-f="n" maxlength="12" value="'+esc(b.n)+'"></label>';
+  if(NP[b.t]!=null)h+='<label>نام <input type="text" data-f="n" maxlength="12" value="'+esc(b.n)+'"></label>';
   (d.par||[]).forEach(function(p){var v=(b.P||{})[p.k];
    if(p.o)h+='<label>'+p.l+' <select data-f="p:'+p.k+'">'+p.o.map(function(o){return'<option'+(v===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></label>';
-   else h+='<label>'+p.l+' <input type="number" data-f="p:'+p.k+'" min="'+p.mn+'" step="'+p.st+'" value="'+v+'"></label>'});
+   else if(p.kind==='time')h+='<label>'+p.l+' <input type="time" data-f="p:'+p.k+'" value="'+hmm(v)+'"></label>';
+   else if(p.kind==='days')h+='<div class="dys">'+DI.map(function(di,j){return'<label><input type="checkbox" data-f="d:'+di+'"'+(v[di]?' checked':'')+'>'+DN[j]+'</label>'}).join('')+'</div>';
+   else h+='<label>'+p.l+' <input type="number" data-f="p:'+p.k+'" min="'+p.mn+'"'+(p.mx!=null?' max="'+p.mx+'"':'')+' step="'+p.st+'" value="'+v+'"></label>'});
   if(b.t==='AIN')h+='<label>مقدار <input type="range" min="0" max="1000" data-f="v" value="'+(b.v||0)+'"></label>';
   h+='<span class="sp"></span><button data-a="dup">⧉ تکثیر</button><button class="dg" data-a="del">🗑 حذف</button>'}
  else if(n>1)h='<span>'+n+' بلوک انتخاب شده</span><span class="sp"></span><button data-a="dup">⧉ تکثیر</button><button class="dg" data-a="del">🗑 حذف</button>';
  e.hidden=!h;e.innerHTML=h;tl()}
 $('insp').addEventListener('input',function(e){var f=e.target.dataset.f,b=get(S.sel[0]);if(!b||!f)return;
  if(f!=='v'&&!S.dirty){hist();S.dirty=1}
- var v=e.target.value;
+ var v=e.target.value;b.P=b.P||{};
  if(f==='n')b.n=v;else if(f==='v')b.v=+v;
- else{var k=f.slice(2),p=T[b.t].par.find(function(q){return q.k===k});b.P=b.P||{};if(p.o)b.P[k]=v;else{var nv=parseFloat(v);if(!isNaN(nv))b.P[k]=Math.max(p.mn,nv)}}
- save();draw();var vl=e.target.nextSibling}); 
+ else if(f.charAt(0)==='d'){b.P.D=b.P.D.slice();b.P.D[+f.slice(2)]=e.target.checked?1:0}
+ else{var k=f.slice(2),p=T[b.t].par.find(function(q){return q.k===k});
+  if(p.o)b.P[k]=v;else if(p.kind==='time'){var m=v.split(':');if(m.length===2&&!isNaN(+m[0]))b.P[k]=+m[0]*60+(+m[1])}
+  else{var nv=parseFloat(v);if(!isNaN(nv))b.P[k]=clamp(nv,p.mn,p.mx!=null?p.mx:1e9)}}
+ save();draw()});
 function sv(){return cv.getBoundingClientRect()}
 function pos(e){var r=sv();return{x:(e.clientX-r.left-V.x)/V.z,y:(e.clientY-r.top-V.y)/V.z}}
-function nm(t){var n=B.filter(function(b){return b.t===t}).length+1;return(t==='IN'?'I':t==='OUT'?'Q':t==='AIN'?'AI':'M')+n}
+function nm(t){var n=B.filter(function(b){return b.t===t}).length+1;return NP[t]+n}
 function add(t){hist();var k=B.length%5*14,b={id:nid++,t:t,x:Math.round(((ws.clientWidth/2-V.x)/V.z-40+k)/10)*10,y:Math.round(((ws.clientHeight/2-V.y)/V.z-20+k)/10)*10};
- if(t==='IN'){b.v=0;b.n=nm(t)}else if(t==='AIN'){b.v=500;b.n=nm(t)}else if(t==='OUT'||t==='MK')b.n=nm(t);if(T[t].par)b.P=defP(t);
+ if(NP[t]!=null){b.n=nm(t);if(isKey(t))b.v=0;if(t==='AIN')b.v=500}
+ if(t==='SOFT')b.v=0;if(T[t].par)b.P=defP(t);
  B.push(b);S.sel=[b.id];S.sw=-1;S.dirty=0;save();draw();insp()}
 function delSel(){hist();if(S.sw>=0){W.splice(S.sw,1);S.sw=-1}else{var ids=S.sel;B=B.filter(function(b){return ids.indexOf(b.id)<0});W=W.filter(function(w){return ids.indexOf(w.a)<0&&ids.indexOf(w.b)<0});S.sel=[]}save();draw();insp()}
 function copy(){if(!S.sel.length)return;var ids=S.sel;CB={B:JSON.parse(JSON.stringify(B.filter(function(b){return ids.indexOf(b.id)>-1}))),W:W.filter(function(w){return ids.indexOf(w.a)>-1&&ids.indexOf(w.b)>-1}).map(function(w){return{a:w.a,b:w.b,k:w.k}})}}
-function paste(){if(!CB)return;hist();var m={},ns=[],cl=JSON.parse(JSON.stringify(CB));cl.B.forEach(function(b){m[b.id]=nid;b.id=nid++;b.x+=30;b.y+=30;if(b.n!=null)b.n=nm(b.t);B.push(b);ns.push(b.id)});
+function paste(){if(!CB)return;hist();var m={},ns=[],cl=JSON.parse(JSON.stringify(CB));cl.B.forEach(function(b){m[b.id]=nid;b.id=nid++;b.x+=30;b.y+=30;if(NP[b.t]!=null)b.n=nm(b.t);B.push(b);ns.push(b.id)});
  cl.W.forEach(function(w){W.push({a:m[w.a],b:m[w.b],k:w.k})});CB.B.forEach(function(b){b.x+=30;b.y+=30});S.sel=ns;S.sw=-1;S.dirty=0;save();draw();insp()}
 function dup(){copy();paste()}
-function zoom(f,cx,cy){var z=Math.max(.3,Math.min(2.5,V.z*f)),r=ws.getBoundingClientRect();cx=cx==null?r.width/2:cx;cy=cy==null?r.height/2:cy;V.x=cx-(cx-V.x)*z/V.z;V.y=cy-(cy-V.y)*z/V.z;V.z=z;view()}
+function zoom(f,cx,cy){var z=clamp(V.z*f,.3,2.5),r=ws.getBoundingClientRect();cx=cx==null?r.width/2:cx;cy=cy==null?r.height/2:cy;V.x=cx-(cx-V.x)*z/V.z;V.y=cy-(cy-V.y)*z/V.z;V.z=z;view()}
 function fit(){if(!B.length){V={x:30,y:30,z:1};view();return}var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;B.forEach(function(b){var z=sz(b);x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+z.w);y1=Math.max(y1,b.y+z.h)});
- var w=ws.clientWidth,h=ws.clientHeight,z=Math.max(.3,Math.min(1.4,(w-60)/(x1-x0),(h-60)/(y1-y0)));V={z:z,x:(w-(x1-x0)*z)/2-x0*z,y:(h-(y1-y0)*z)/2-y0*z};view()}
+ var w=ws.clientWidth,h=ws.clientHeight,z=clamp(Math.min((w-60)/(x1-x0),(h-60)/(y1-y0)),.3,1.4);V={z:z,x:(w-(x1-x0)*z)/2-x0*z,y:(h-(y1-y0)*z)/2-y0*z};view()}
 function hm(){var m=$('mn');if(!m.hidden)m.hidden=true}
 cv.addEventListener('pointerdown',function(e){PT[e.pointerId]={x:e.clientX,y:e.clientY};hm();
  if(Object.keys(PT).length===2){var p=Object.keys(PT).map(function(k){return PT[k]}),r=sv();pinch={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),z:V.z,wx:((p[0].x+p[1].x)/2-r.left-V.x)/V.z,wy:((p[0].y+p[1].y)/2-r.top-V.y)/V.z};S.drag=S.pan=S.mq=null;return}
@@ -257,47 +322,50 @@ cv.addEventListener('pointerdown',function(e){PT[e.pointerId]={x:e.clientX,y:e.c
  else{S.pend=0;if(S.mm)S.mq={x0:pt.x,y0:pt.y,x1:pt.x,y1:pt.y};else S.pan={sx:e.clientX,sy:e.clientY,x:V.x,y:V.y,m:0}}
  draw();insp()});
 window.addEventListener('pointermove',function(e){if(PT[e.pointerId]){PT[e.pointerId]={x:e.clientX,y:e.clientY}}
- if(pinch&&Object.keys(PT).length===2){var p=Object.keys(PT).map(function(k){return PT[k]}),r=sv(),z=Math.max(.3,Math.min(2.5,pinch.z*Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)/pinch.d));V.z=z;V.x=(p[0].x+p[1].x)/2-r.left-pinch.wx*z;V.y=(p[0].y+p[1].y)/2-r.top-pinch.wy*z;view();return}
+ if(pinch&&Object.keys(PT).length===2){var p=Object.keys(PT).map(function(k){return PT[k]}),r=sv(),z=clamp(pinch.z*Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)/pinch.d,.3,2.5);V.z=z;V.x=(p[0].x+p[1].x)/2-r.left-pinch.wx*z;V.y=(p[0].y+p[1].y)/2-r.top-pinch.wy*z;view();return}
  var d=S.drag;
  if(d){var p2=pos(e);if(!d.m&&Math.abs(p2.x-d.sx)+Math.abs(p2.y-d.sy)>5/V.z){d.m=1;hist()}
   if(d.m){S.sel.forEach(function(i){var b=get(i),o=d.o[i];if(b&&o){b.x=Math.max(0,Math.round((o.x+p2.x-d.sx)/10)*10);b.y=Math.max(0,Math.round((o.y+p2.y-d.sy)/10)*10)}});draw()}return}
  if(S.pan){var a=S.pan;if(Math.abs(e.clientX-a.sx)+Math.abs(e.clientY-a.sy)>4)a.m=1;if(a.m){V.x=a.x+e.clientX-a.sx;V.y=a.y+e.clientY-a.sy;view()}return}
  if(S.mq){var q=pos(e);S.mq.x1=q.x;S.mq.y1=q.y;draw()}});
 function up(e){delete PT[e.pointerId];if(Object.keys(PT).length<2)pinch=null;
- var d=S.drag;if(d){S.drag=null;var b=get(d.id);if(!d.m&&!d.ext&&b&&b.t==='IN'&&S.sel.length===1){b.v=b.v?0:1}save();draw();insp()}
+ var d=S.drag;if(d){S.drag=null;var b=get(d.id);if(!d.m&&!d.ext&&b&&isKey(b.t)&&S.sel.length===1){b.v=b.v?0:1}save();draw();insp()}
  if(S.pan){var a=S.pan;S.pan=null;if(!a.m){S.sel=[];draw();insp()}}
  if(S.mq){var m=S.mq,x0=Math.min(m.x0,m.x1),x1=Math.max(m.x0,m.x1),y0=Math.min(m.y0,m.y1),y1=Math.max(m.y0,m.y1);S.mq=null;
   S.sel=B.filter(function(b){var z=sz(b);return b.x<x1&&b.x+z.w>x0&&b.y<y1&&b.y+z.h>y0}).map(function(b){return b.id});S.dirty=0;draw();insp()}}
 window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 ws.addEventListener('wheel',function(e){e.preventDefault();var r=ws.getBoundingClientRect();zoom(e.deltaY<0?1.1:.9,e.clientX-r.left,e.clientY-r.top)},{passive:false});
 function mkB(a){return a.map(function(r,i){var t=r[0],b={id:i+1,t:t,x:r[1],y:r[2]},l=r[r.length-1];
- if(t==='IN'){b.v=0;b.n=r[3]}else if(t==='OUT'||t==='MK')b.n=r[3];else if(t==='AIN'){b.v=r[3];b.n=r[4]}
+ if(NP[t]!=null){b.n=r[3];if(isKey(t))b.v=0;if(t==='AIN'){b.v=r[3];b.n=r[4]}}
  if(T[t].par)b.P=Object.assign(defP(t),(l&&typeof l==='object')?l:{});return b})}
 function loadEx(i){setRun(0);hist();var e=EX[i];B=mkB(e.b);W=e.w.map(function(w){return{a:w[0],b:w[1],k:w[2]}});nid=B.length+1;S.sel=[];S.sw=-1;save();draw();insp();fit()}
-function setRun(on){run=on;clearInterval(tm);R={};if(on)H={};var r=$('run');r.classList.toggle('stop',!!on);r.querySelector('span').textContent=on?'توقف':'اجرا';
+function hasClk(){return B.some(function(b){return b.t==='WEEK'||b.t==='YEAR'})}
+function stTxt(){var s='در حال اجرا';if(hasClk()){var d=new Date(CL.ms);s+=' · '+d.toLocaleDateString('fa-IR',{weekday:'short'})+' '+hmm(d.getHours()*60+d.getMinutes())}else s+=' · روی بلوک I بزن';return s}
+function setRun(on){run=on;clearInterval(tmr);R={};if(on){H={};CL.ms=CL.st}var r=$('run');r.classList.toggle('stop',!!on);r.querySelector('span').textContent=on?'توقف':'اجرا';
  r.querySelector('svg').innerHTML=on?'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>':'<path d="M7 5l12 7-12 7z" fill="currentColor"/>';
- $('st').textContent=on?'در حال اجرا · روی بلوک I بزن':'ویرایش';
- if(on)tm=setInterval(function(){scan(.05);draw();tl()},50);draw();tl()}
-function tl(){var p=$('tp'),c=$('tc');if(p.hidden)return;var rows=B.filter(function(b){return b.t==='IN'||b.t==='OUT'||(isSel(b.id)&&b.t!=='AIN')}),dpr=window.devicePixelRatio||1,w=Math.max(p.clientWidth-16,200),h=Math.max(rows.length,1)*24+22;
+ $('st').textContent=on?stTxt():'ویرایش';
+ if(on)tmr=setInterval(function(){scan(.05);draw();tl();$('st').textContent=stTxt()},50);draw();tl()}
+function tl(){var p=$('tp'),c=$('tc');if(p.hidden)return;var rows=B.filter(function(b){return(b.t==='OUT'||isKey(b.t))||(isSel(b.id)&&!T[b.t].an)}),dpr=window.devicePixelRatio||1,w=Math.max(p.clientWidth-16,200),h=Math.max(rows.length,1)*24+22;
  c.style.width=w+'px';c.style.height=h+'px';c.width=w*dpr;c.height=h*dpr;var x=c.getContext('2d');if(!x)return;x.scale(dpr,dpr);x.direction='ltr';
  var cs=getComputedStyle(document.documentElement),col=function(n){return cs.getPropertyValue(n).trim()},LX=70,dx=(w-LX-6)/599;x.font='11px system-ui,sans-serif';x.textBaseline='middle';
  x.strokeStyle=col('--line');x.fillStyle=col('--hint');
  for(var s=0;s<=30;s+=5){var gx=w-6-s*20*dx;x.beginPath();x.moveTo(gx,0);x.lineTo(gx,h-14);x.stroke();x.fillText(s?'-'+s+'s':'0',gx-8,h-6)}
  rows.forEach(function(b,i){var y0=i*24+6,y1=y0+14,a=H[b.id]||[];x.fillStyle=col('--text');x.fillText(String(b.n||T[b.t].s).slice(0,10),4,y0+7);x.strokeStyle=b.t==='OUT'?col('--on'):col('--acc');x.lineWidth=2;x.beginPath();
   a.forEach(function(v,k){var px=w-6-(a.length-1-k)*dx;if(!k)x.moveTo(px,v?y0:y1);else{x.lineTo(px,a[k-1]?y0:y1);x.lineTo(px,v?y0:y1)}});x.stroke();x.lineWidth=1})}
-function vn(b){return(b.t==='IN'?'I':b.t==='OUT'?'Q':b.t==='AIN'?'AI':'M')+b.id}
-function wf(b,j){return W.find(function(x){return x.b===b.id&&x.k===j})}
-function ei(b,j,real,df){var w=wf(b,j),s=w&&get(w.a);if(!s)return df!=null?df:(real?'0.0':'FALSE');var n=vn(s);if(real)return s.t==='AIN'?n:'BOOL_TO_REAL('+n+')';return s.t==='AIN'?'('+n+' <> 0.0)':n}
+function vn(b){return(b.t==='IN'||b.t==='CK'||b.t==='FK'?'I':b.t==='OUT'?'Q':b.t==='AIN'?'AI':b.t==='AOUT'?'AQ':'M')+b.id}
+function ei(b,j,real,df){var w=wf(b,j),s=w&&get(w.a);if(!s)return df!=null?df:(real?'0.0':'FALSE');var n=vn(s),an=T[s.t].an;if(real)return an?n:'BOOL_TO_REAL('+n+')';return an?'('+n+' <> 0.0)':n}
 function gx(b,op,dv){var a=[];for(var i=0;i<T[b.t].i.length;i++)if(wf(b,i))a.push(ei(b,i));return a.length?'('+a.join(' '+op+' ')+')':dv}
 function ms(v){return'T#'+Math.round(v*1000)+'ms'}
 function genST(){var iv=[],ov=[],lv=[],code=[];
- B.forEach(function(b){var n=vn(b),k=b.t+'_'+b.id,P=b.P||{},a=ei(b,0),c=ei(b,1),d=ei(b,2),L=function(s){code.push(s)},I=function(t){lv.push(k+' : '+t+';')},nm2=esc(b.n||'');
-  if(b.t==='IN'){iv.push(n+' : BOOL; (* '+b.n+' *)');return}if(b.t==='AIN'){iv.push(n+' : REAL; (* '+b.n+' *)');return}
+ B.forEach(function(b){var n=vn(b),k=b.t+'_'+b.id,P=b.P||{},a=ei(b,0),c=ei(b,1),d=ei(b,2),L=function(s){code.push(s)},I=function(t){lv.push(k+' : '+t+';')},an=T[b.t].an;
+  if(b.t==='IN'||b.t==='CK'||b.t==='FK'){iv.push(n+' : BOOL; (* '+b.n+' *)');return}if(b.t==='AIN'){iv.push(n+' : REAL; (* '+b.n+' *)');return}
   if(b.t==='OUT'){ov.push(n+' : BOOL; (* '+b.n+' *)');L(n+' := '+a+';');return}
-  lv.push(n+' : BOOL;');
+  if(b.t==='AOUT'){ov.push(n+' : REAL; (* '+b.n+' *)');L(n+' := '+ei(b,0,1)+';');return}
+  lv.push(n+(an?' : REAL;':' : BOOL;'));
   switch(b.t){
   case'HI':L(n+' := TRUE;');break;case'LO':L(n+' := FALSE;');break;
   case'MK':lv.push(k+'_mem : BOOL;');L(n+' := '+k+'_mem; '+k+'_mem := '+a+';');break;
+  case'AMK':lv.push(k+'_mem : REAL;');L(n+' := '+k+'_mem; '+k+'_mem := '+ei(b,0,1)+';');break;
   case'AND':L(n+' := '+gx(b,'AND','TRUE')+';');break;case'NAND':L(n+' := NOT '+gx(b,'AND','TRUE')+';');break;
   case'OR':L(n+' := '+gx(b,'OR','FALSE')+';');break;case'NOR':L(n+' := NOT '+gx(b,'OR','FALSE')+';');break;
   case'XOR':L(n+' := '+a+' XOR '+c+';');break;case'NOT':L(n+' := NOT '+a+';');break;
@@ -314,31 +382,41 @@ function genST(){var iv=[],ov=[],lv=[],code=[];
   case'PR':I('R_TRIG');L(k+'(CLK := '+a+'); '+(P.Sel==='S'?'IF '+c+' THEN '+n+' := TRUE; ELSIF '+d+' THEN '+n+' := FALSE;':'IF '+d+' THEN '+n+' := FALSE; ELSIF '+c+' THEN '+n+' := TRUE;')+' ELSIF '+k+'.Q THEN '+n+' := NOT '+n+'; END_IF;');break;
   case'UDC':I('CTUD');L(k+'(CU := '+c+' AND NOT '+d+', CD := '+c+' AND '+d+', RESET := FALSE, LOAD := '+a+', PV := '+P.Start+'); IF '+k+'.CV >= '+P.On+' THEN '+n+' := TRUE; ELSIF '+k+'.CV < '+P.Off+' THEN '+n+' := FALSE; END_IF;');break;
   case'ACMP':L('IF (('+ei(b,0,1)+'*'+P.Gain+'+'+P.Offset+') - ('+ei(b,1,1)+'*'+P.Gain+'+'+P.Offset+')) > '+P.On+' THEN '+n+' := TRUE; ELSIF (('+ei(b,0,1)+'*'+P.Gain+'+'+P.Offset+') - ('+ei(b,1,1)+'*'+P.Gain+'+'+P.Offset+')) <= '+P.Off+' THEN '+n+' := FALSE; END_IF;');break;
-  case'ATH':L('IF ('+ei(b,0,1)+'*'+P.Gain+'+'+P.Offset+') > '+P.On+' THEN '+n+' := TRUE; ELSIF ('+ei(b,0,1)+'*'+P.Gain+'+'+P.Offset+') <= '+P.Off+' THEN '+n+' := FALSE; END_IF;');break}});
+  case'ATH':L('IF ('+ei(b,0,1)+'*'+P.Gain+'+'+P.Offset+') > '+P.On+' THEN '+n+' := TRUE; ELSIF ('+ei(b,0,1)+'*'+P.Gain+'+'+P.Offset+') <= '+P.Off+' THEN '+n+' := FALSE; END_IF;');break;
+  case'AMP':L(n+' := '+ei(b,0,1)+'*'+P.Gain+'+'+P.Offset+';');break;
+  default:L('(* '+b.t+' ('+T[b.t].en+') is not exported to Structured Text *)')}});
  var blk=function(t,a){return a.length?t+'\n  '+a.join('\n  ')+'\nEND_VAR\n':''};
- return '(* Generated by the PLC simulator. Some LOGO blocks have no exact IEC equivalent; review before use on real hardware. *)\nPROGRAM PLC_Program\n'+blk('VAR_INPUT',iv)+blk('VAR_OUTPUT',ov)+blk('VAR',lv)+'\n'+code.join('\n')+'\nEND_PROGRAM\n'}
+ return '(* Generated by the PLC simulator. Some LOGO blocks have no exact IEC equivalent or are not exported; review before use on real hardware. *)\nPROGRAM PLC_Program\n'+blk('VAR_INPUT',iv)+blk('VAR_OUTPUT',ov)+blk('VAR',lv)+'\n'+code.join('\n')+'\nEND_PROGRAM\n'}
 function openM(t,h){$('mt').textContent=t;$('mc').innerHTML=h;$('md').hidden=false}
 function cpy(id){var x=$(id);if(!x)return;try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x.value).catch(function(){x.select();document.execCommand('copy')})}else{x.select();document.execCommand('copy')}}catch(e){x.select()}}
-function guide(open){var h='<p>بلوک‌ها همون گروه‌بندی LOGO Soft Comfort رو دارن: <b>Co</b> (ثابت‌ها و ترمینال‌ها)، <b>GF</b> (توابع پایه) و <b>SF</b> (توابع ویژه).</p><ul><li>هر سیگنال یا ۰ (خاموش) است یا ۱ (روشن). ورودی‌های آنالوگ عدد ۰ تا ۱۰۰۰ هستن.</li><li>هر بلوک ورودی‌ها رو سمت چپ و خروجی رو سمت راست داره. سیم‌کشی: اول دایره‌ی خروجی، بعد دایره‌ی ورودی.</li><li>یک ورودی فقط یک سیم می‌گیره، ولی یک خروجی می‌تونه به چند ورودی بره.</li><li>ورودی وصل‌نشده برای AND و NAND برابر ۱ و برای بقیه ۰ حساب می‌شه (مثل LOGO).</li><li>شبیه‌ساز هر ۵۰ میلی‌ثانیه همه‌ی بلوک‌ها رو به ترتیب محاسبه می‌کنه (یک سیکل اسکن).</li><li>Trg یعنی ماشه، R ریست، S ست و En فعال‌ساز. لبه یعنی لحظه‌ی عوض شدن ۰ به ۱.</li></ul>';
- C.forEach(function(c){h+='<h3>'+c[1]+'</h3>'+c[2].map(function(t){var d=T[t],pn=d.i.length?'<br><b>ورودی‌ها:</b> '+d.i.map(function(l,j){return'<code>'+(l||j+1)+'</code>'+(PD[l]?' '+PD[l]:'')}).join(' · '):'',pr=d.par?'<br><b>پارامترها:</b> '+d.par.map(function(p){return p.l+' (پیش‌فرض '+p.d+')'}).join(' · '):'';
+function guide(open){var h='<p>بلوک‌ها همون گروه‌بندی LOGO Soft Comfort رو دارن: <b>Co</b> (ترمینال‌ها)، <b>GF</b> (توابع پایه) و <b>SF</b> (توابع ویژه: زمان، رله، شمارنده، آنالوگ).</p><ul><li>هر سیگنال دیجیتال یا ۰ (خاموش) است یا ۱ (روشن). مقدارهای آنالوگ عدد هستن (ورودی آنالوگ ۰ تا ۱۰۰۰).</li><li>هر بلوک ورودی‌ها رو سمت چپ و خروجی رو سمت راست داره. سیم‌کشی: اول دایره‌ی خروجی، بعد دایره‌ی ورودی. خروجی Q هم دایره‌ی خروجی داره.</li><li>یک ورودی فقط یک سیم می‌گیره، ولی یک خروجی می‌تونه به چند ورودی بره.</li><li>ورودی وصل‌نشده برای AND و NAND برابر ۱ و برای بقیه ۰ حساب می‌شه (مثل LOGO).</li><li>شبیه‌ساز هر ۵۰ میلی‌ثانیه همه‌ی بلوک‌ها رو به ترتیب محاسبه می‌کنه (یک سیکل اسکن).</li><li>Trg یعنی ماشه، R ریست، S ست و En فعال‌ساز. لبه یعنی لحظه‌ی عوض شدن ۰ به ۱.</li></ul>';
+ C.forEach(function(c){h+='<h3>'+c[1]+'</h3>'+c[2].map(function(t){var d=T[t],pn=d.i.length?'<br><b>ورودی‌ها:</b> '+d.i.map(function(l,j){return'<code>'+(l||j+1)+'</code>'+(PD[l]?' '+PD[l]:'')}).join(' · '):'',pr=d.par?'<br><b>پارامترها:</b> '+d.par.map(function(p){return p.l+(p.kind==='days'?'':' (پیش‌فرض '+(p.kind==='time'?hmm(p.d):p.d)+')')}).join(' · '):'';
   return'<details id="g-'+t+'"'+(t===open?' open':'')+'><summary><b>'+d.s+'</b> · '+d.fa+'</summary><div><i style="color:var(--hint)">'+d.en+'</i><br>'+d.d+'<br>'+d.h+pn+pr+(d.tt?'<div class="tt">'+d.tt+'</div>':'')+'</div></details>'}).join('')});
  openM('راهنمای بلوک‌ها',h+'<div class="row"><button data-a="cl">بستن</button></div>');if(open){var e=$('g-'+open);if(e&&e.scrollIntoView)e.scrollIntoView()}}
-function pal(){$('cats').innerHTML=C.map(function(c){return'<button class="'+(c[0]===cat?'on':'')+'" data-a="cat" data-c="'+c[0]+'">'+c[1]+'</button>'}).join('');
- $('chips').innerHTML=C.find(function(c){return c[0]===cat})[2].map(function(t){return'<button data-a="add" data-t="'+t+'" title="'+T[t].fa+': '+T[t].d+'">'+T[t].s+'</button>'}).join('')}
+function pal(){var q=($('sq')?$('sq').value:'').trim().toLowerCase(),sqv=q;
+ $('cats').innerHTML=C.map(function(c){return'<button class="'+(c[0]===cat&&!q?'on':'')+'" data-a="cat" data-c="'+c[0]+'">'+c[1]+'</button>'}).join('')+'<input id="sq" type="search" placeholder="🔍 جستجو" value="'+esc(sqv)+'" aria-label="جستجوی بلوک">';
+ var list=q?Object.keys(T).filter(function(t){var d=T[t];return(d.s+' '+d.fa+' '+d.en+' '+t).toLowerCase().indexOf(q)>-1}):C.find(function(c){return c[0]===cat})[2];
+ $('chips').innerHTML=list.length?list.map(function(t){return'<button data-a="add" data-t="'+t+'" title="'+T[t].fa+': '+T[t].d+'">'+T[t].s+'</button>'}).join(''):'<span class="none">بلوکی پیدا نشد</span>';
+ if(q){var s=$('sq');s.focus();s.setSelectionRange(q.length,q.length)}}
+document.addEventListener('input',function(e){if(e.target.id==='sq')pal()});
+function clockM(){var d=new Date(CL.st),p=function(n){return String(n).padStart(2,'0')},v=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());
+ openM('ساعت شبیه‌ساز','<p>بلوک‌های تایمر هفتگی و سالانه از این ساعت مجازی استفاده می‌کنن. با هر بار زدن «اجرا» از زمان شروع شروع می‌شه.</p><label>زمان شروع</label><input type="datetime-local" id="cs" value="'+v+'"><label>سرعت</label><select id="cp">'+[1,10,60,600,3600,86400].map(function(s){return'<option value="'+s+'"'+(CL.spd===s?' selected':'')+'>'+(s===1?'واقعی (۱ برابر)':s===86400?'هر ثانیه یک روز':s===3600?'هر ثانیه یک ساعت':s===60?'هر ثانیه یک دقیقه':s+' برابر')+'</option>'}).join('')+'</select><div class="row"><button data-a="ca">اعمال</button><button data-a="cl">بستن</button></div>')}
 document.addEventListener('click',function(e){var bt=e.target.closest('[data-a]');if(!bt){hm();return}var a=bt.dataset.a;if(a!=='menu')hm();
  if(a==='run')setRun(run?0:1);else if(a==='un')undo();else if(a==='rd')redo();
  else if(a==='zi')zoom(1.25);else if(a==='zo')zoom(.8);else if(a==='fit')fit();
  else if(a==='mm'){S.mm=S.mm?0:1;bt.classList.toggle('on',!!S.mm)}
  else if(a==='tg'){var p=$('tp');p.hidden=!p.hidden;bt.classList.toggle('on',!p.hidden);tl()}
  else if(a==='menu'){var m=$('mn');m.hidden=!m.hidden}
- else if(a==='cat'){cat=bt.dataset.c;pal()}else if(a==='add')add(bt.dataset.t);
+ else if(a==='cat'){cat=bt.dataset.c;$('sq').value='';pal()}else if(a==='add')add(bt.dataset.t);
  else if(a==='del')delSel();else if(a==='dup')dup();else if(a==='gd')guide(bt.dataset.t);
+ else if(a==='clk')clockM();
+ else if(a==='ca'){var t=new Date($('cs').value).getTime();if(!isNaN(t)){CL.st=t;CL.ms=t}CL.spd=+$('cp').value;$('md').hidden=true}
  else if(a==='cl')$('md').hidden=true;
  else if(a==='exs')openM('مثال‌های آماده',EX.map(function(x,i){return'<button class="ex" data-a="exl" data-i="'+i+'">'+x.n+'<small>'+x.d+'</small></button>'}).join('')+'<div class="row"><button data-a="cl">بستن</button></div>');
  else if(a==='exl'){$('md').hidden=true;loadEx(+bt.dataset.i)}
  else if(a==='io')openM('ذخیره و بازیابی','<p>متن زیر کل پروژه‌ست. کپی کن و نگه دار، یا متن ذخیره‌شده‌ی قبلی رو بچسبون و «اعمال» رو بزن.</p><textarea id="tx">'+esc(snapJ())+'</textarea><div class="row"><button data-a="cp" data-i="tx">کپی</button><button data-a="ap">اعمال</button><button data-a="cl">بستن</button></div>');
  else if(a==='ap'){try{var o=JSON.parse($('tx').value);if(!Array.isArray(o.B)||!Array.isArray(o.W))throw 0;o.B.forEach(function(b){if(!T[b.t])throw 0});setRun(0);hist();loadJ($('tx').value);save();draw();insp();fit();$('md').hidden=true}catch(x){$('tx').value='متن معتبر نیست'}}
- else if(a==='code')openM('خروجی کد · IEC 61131-3 Structured Text','<p>این کد از دیاگرام فعلی ساخته شده و برای OpenPLC یا نرم‌افزارهای مشابه قابل استفاده‌ست. بعضی بلوک‌های LOGO معادل دقیق IEC ندارن، پس قبل از استفاده روی دستگاه واقعی حتماً بازبینی‌ش کن.</p><textarea id="tx" readonly>'+esc(genST())+'</textarea><div class="row"><button data-a="cp" data-i="tx">کپی</button><button data-a="cl">بستن</button></div>');
+ else if(a==='code')openM('خروجی کد · IEC 61131-3 Structured Text','<p>این کد از دیاگرام فعلی ساخته شده و برای OpenPLC یا نرم‌افزارهای مشابه قابل استفاده‌ست. بلوک‌های پیچیده‌تر (مثل تایمر هفتگی، PI و مولد تصادفی) فقط به‌صورت توضیح ثبت می‌شن و باید خودت بنویسی‌شون. قبل از استفاده روی دستگاه واقعی حتماً بازبینی‌ش کن.</p><textarea id="tx" readonly>'+esc(genST())+'</textarea><div class="row"><button data-a="cp" data-i="tx">کپی</button><button data-a="cl">بستن</button></div>');
  else if(a==='cp')cpy(bt.dataset.i);
  else if(a==='clr'){setRun(0);hist();B=[];W=[];nid=1;S.sel=[];S.sw=-1;save();draw();insp()}});
 document.addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;var m=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
@@ -351,11 +429,11 @@ if(window.innerWidth<700){$('tp').hidden=true;$('tg').classList.remove('on')}
 try{var o=JSON.parse(localStorage.getItem('plc-fbd3')||'null');if(o&&o.B&&o.B.length&&o.B.every(function(b){return T[b.t]})){B=o.B;W=o.W||[];nid=o.nid||99;draw();fit()}else loadEx(0)}catch(e){loadEx(0)}
 U=[];RD=[];ub();
 var TG=window.Telegram&&window.Telegram.WebApp;
-if(TG){var tr=function(f){try{f()}catch(e){}};
- tr(function(){TG.ready()});tr(function(){TG.expand()});tr(function(){TG.disableVerticalSwipes()});
- var ap=function(){tr(function(){document.documentElement.setAttribute('data-theme',TG.colorScheme==='dark'?'dark':'light')});tr(function(){var c=getComputedStyle(document.documentElement).getPropertyValue('--card').trim();TG.setHeaderColor(c);TG.setBackgroundColor(c);TG.setBottomBarColor(c)})};
- ap();tr(function(){TG.onEvent('themeChanged',ap)});
- ['safeAreaChanged','contentSafeAreaChanged','viewportChanged'].forEach(function(n){tr(function(){TG.onEvent(n,function(){tl()})})})}
+if(TG){var trr=function(f){try{f()}catch(e){}};
+ trr(function(){TG.ready()});trr(function(){TG.expand()});trr(function(){TG.disableVerticalSwipes()});
+ var ap=function(){trr(function(){document.documentElement.setAttribute('data-theme',TG.colorScheme==='dark'?'dark':'light')});trr(function(){var c=getComputedStyle(document.documentElement).getPropertyValue('--card').trim();TG.setHeaderColor(c);TG.setBackgroundColor(c);TG.setBottomBarColor(c)})};
+ ap();trr(function(){TG.onEvent('themeChanged',ap)});
+ ['safeAreaChanged','contentSafeAreaChanged','viewportChanged'].forEach(function(n){trr(function(){TG.onEvent(n,function(){tl()})})})}
 </script>
 </body>
 </html>
