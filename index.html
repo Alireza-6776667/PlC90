@@ -588,13 +588,6 @@ var impDone=0;
 function impParam(){if(impDone)return;var q=null;try{q=new URLSearchParams(location.search).get('p')||(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.start_param)}catch(e){}
  if(!q||q.length<6)return;impDone=1;dec(q).then(function(o){if(!o||!Array.isArray(o.B)||!Array.isArray(o.W)||!o.B.every(function(b){return T[b.t]}))throw 0;var p=newP((o.n||'پروژه')+' (دریافتی)',{B:o.B,W:o.W,nid:o.B.length+50});try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}openP(p.id);toast('پروژه‌ی دریافتی باز شد')}).catch(function(){toast('لینک معتبر نیست')})}
 impParam();
-function modeParam(){var m=null;try{m=new URLSearchParams(location.search).get('mode')}catch(e){}
- if(!m)return;
- try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
- if(m==='challenge')chs();
- else if(m==='project'){var p=newP();openP(p.id)}
- else if(m==='guide')guide()}
-modeParam();
 cloudLoad(function(){if(VIEW==='home')home()});
 
 var TG,tgDone=0;
