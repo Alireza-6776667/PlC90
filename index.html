@@ -101,6 +101,14 @@ header{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:30p
 .mb label{display:block;font-size:13px;margin:10px 0 4px}
 .mb input,.mb select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:14px;background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text);font:inherit;font-size:16px}
 .mb img{max-width:100%;border-radius:14px;border:1px solid var(--bd);background:#fff}
+.ltabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.ltabs button{padding:6px 12px;font-size:12px;white-space:nowrap;flex:none}
+.ltabs button.on{background:linear-gradient(180deg,rgba(255,255,255,.3),transparent 55%),var(--acc);color:#fff;border-color:transparent}
+.lbox{border:1px solid var(--bd);border-radius:20px;padding:12px 14px;background:color-mix(in srgb,var(--text) 4%,transparent);margin-bottom:10px}
+.lbox b.lh{display:block;font-size:14px;margin-bottom:4px}
+.ltag{display:inline-block;font-size:11px;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:999px;padding:2px 9px;margin-bottom:6px;font-weight:700}
+.ltry{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.ltry button{padding:6px 12px;font-size:12px}
 #ts{position:fixed;z-index:60;left:50%;bottom:calc(24px + var(--tg-safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:10px 18px;border-radius:999px;font-size:13px;background:var(--gl);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:1px solid var(--bd);box-shadow:var(--hl),var(--sh);transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.2);white-space:nowrap}
 #ts.show{opacity:1;transform:translate(-50%,0)}
 .bk{fill:var(--card);stroke:var(--hint);stroke-width:1.5}.bk.sel{stroke:var(--acc);stroke-width:3}.bk.hi{fill:var(--on);stroke:var(--on)}.bk.nt{stroke-dasharray:5 4;fill:transparent}
@@ -143,6 +151,7 @@ g[data-b]{cursor:grab}
 <div id="tp"><canvas id="tc"></canvas></div>
 </div>
 <div id="mn" hidden>
+<button data-a="learn">🎓 آموزش PLC</button>
 <button data-a="exs">🔰 مثال‌های آماده</button>
 <button data-a="chs">🏆 چالش‌ها</button>
 <button data-a="stp">⏭ یک سیکل جلو</button>
@@ -440,6 +449,39 @@ function guide(open){var h='<p>بلوک‌ها همون گروه‌بندی LOGO
  C.forEach(function(c){h+='<h3>'+c[1]+'</h3>'+c[2].map(function(t){var d=T[t],pn=d.i.length?'<br><b>ورودی‌ها:</b> '+d.i.map(function(l,j){return'<code>'+(l||j+1)+'</code>'+(PD[l]?' '+PD[l]:'')}).join(' · '):'',pr=d.par?'<br><b>پارامترها:</b> '+d.par.map(function(p){return p.l+(p.kind==='days'?'':' (پیش‌فرض '+(p.kind==='time'?hmm(p.d):p.d)+')')}).join(' · '):'';
   return'<details id="g-'+t+'"'+(t===open?' open':'')+'><summary><b>'+d.s+'</b> · '+d.fa+'</summary><div><i style="color:var(--hint)">'+d.en+'</i><br>'+d.d+'<br>'+d.h+pn+pr+(d.tt?'<div class="tt">'+d.tt+'</div>':'')+'</div></details>'}).join('')});
  openM('راهنمای بلوک‌ها',h+'<div class="row"><button data-a="cl">بستن</button></div>');if(open){var e=$('g-'+open);if(e&&e.scrollIntoView)e.scrollIntoView()}}
+
+/* ===== آموزش کاربردی و دقیق PLC ===== */
+var LTABS=[
+ ['basics','۱. مبانی و اسکن'],
+ ['logic','۲. منطق و حافظه'],
+ ['timers','۳. تایمرها'],
+ ['industrial','۴. صنعتی و آنالوگ']
+];
+var LESSONS={
+ basics:[
+  {tag:'اساس کار PLC',h:'PLC چطور فکر می‌کند؟ (سیکل اسکن)',b:'برخلاف مدار فرمان سنتی که با سیم و کنتاکت فیزیکی کار می‌کند، PLC در هر <b>سیکل اسکن</b> (اینجا هر <code>50ms</code>) سه کار را پشت سر هم انجام می‌دهد:<br>1) خواندن وضعیت ورودی‌ها (<code>I</code>، <code>AI</code>)<br>2) اجرای منطق بلوک‌ها از ورودی به خروجی<br>3) به‌روزرسانی خروجی‌ها (<code>Q</code>، <code>AQ</code>) و رسم نمودار زمانی.<br><b>نکته طلایی:</b> یک خروجی می‌تواند به چند ورودی برود، ولی هر ورودی فقط یک سیم می‌پذیرد.',act:'<button data-a="np">ساخت مدار جدید</button><button data-a="gd" data-t="MK">بلوک فلگ M</button>'},
+  {tag:'قانون پیش‌فرض ورودی‌ها',h:'ورودی وصل‌نشده چه مقداری دارد؟',b:'این یکی از مهم‌ترین دام‌های LOGO است که اگر ندانی مدار اشتباه کار می‌کند:<br>• ورودی بازِ بلوک‌های <code>AND</code> و <code>NAND</code> برابر <b>۱</b> حساب می‌شود (تا وقتی یک ورودی را وصل نکنی، مانع ۱ شدن خروجی نشود).<br>• ورودی بازِ بقیه‌ی بلوک‌ها (مثل <code>OR</code>، <code>NOT</code>، <code>RS</code>) برابر <b>۰</b> است.',act:'<button data-a="gd" data-t="AND">راهنمای AND</button><button data-a="gd" data-t="OR">راهنمای OR</button>'}
+ ],
+ logic:[
+  {tag:'مدار فرمان کلاسیک',h:'نگه‌دارنده با RS (جایگزین کنتاکت خودنگهدار)',b:'در مدار فرمان سنتی برای روشن ماندن کنتاکتور بعد از رها شدن دکمه Start، از کنتاکت باز (NO) خود کنتاکتور موازی با Start می‌گذارند. در LOGO این کار تمیزتر با بلوک <b>RS</b> انجام می‌شود:<br>• <code>S</code> (Set): با پالس ۱، خروجی را قفل روی ۱ می‌کند.<br>• <code>R</code> (Reset): خروجی را به ۰ برمی‌گرداند. در RS استانداردِ LOGO، اگر <code>S</code> و <code>R</code> همزمان ۱ شوند، <b>R برتری دارد</b> (ایمنی بیشتر برای استارت/استاپ).',act:'<button data-a="exl" data-i="0">باز کردن مثال استارت/استاپ</button>'},
+  {tag:'پالس‌گیری',h:'فرق حالت ماندگار با «لبه» چیست؟',b:'گاهی می‌خواهیم فقط در <b>لحظه‌ی تغییر</b> (مثلاً لحظه‌ای که دکمه تازه فشرده شد یا تازه رها شد) یک پالس تک‌سیکلی بدهیم نه تا وقتی کلید نگه داشته شده:<br>• <code>AND↑</code>: وقتی همه‌ی ورودی‌ها تازه ۱ شوند، یک سیکل ۱ می‌دهد.<br>• <code>NAND↑</code>: وقتی حالت «همه ۱» به هم بخورد (مثلاً کلیدی رها شود)، یک سیکل ۱ می‌دهد.',act:'<button data-a="gd" data-t="ANDE">راهنمای AND↑</button><button data-a="gd" data-t="NANDE">راهنمای NANDE</button>'}
+ ],
+ timers:[
+  {tag:'تأخیر در وصل و قطع',h:'تفاوت Ton، Toff و Stair',b:'• <b>Ton</b> (On-delay): ورودی باید <code>T</code> ثانیه پیوسته ۱ بماند تا خروجی ۱ شود. اگر قبل از اتمام <code>T</code> قطع شود، زمان صفر می‌شود.<br>• <b>Toff</b> (Off-delay): با ۱ شدن ورودی، خروجی فوراً ۱ می‌شود؛ وقتی ورودی به ۰ برود، خروجی <code>T</code> ثانیه دیگر روشن می‌ماند (مناسب فن تخلیه یا تهویه بعد از خاموشی).<br>• <b>Stair</b>: با هر لبه‌ی شروع، <code>T</code> ثانیه روشن می‌ماند و اگر وسط کار دوباره دکمه زده شود، شمارش از اول شروع می‌شود.',act:'<button data-a="exl" data-i="1">مثال چراغ راه‌پله</button><button data-a="gd" data-t="TON">راهنمای Ton</button>'},
+  {tag:'پالس و ساعت',h:'Async، Wipe و تایمر هفتگی',b:'• <b>Async</b>: با <code>En=1</code>، خروجی <code>TH</code> ثانیه ۱ و <code>TL</code> ثانیه ۰ می‌شود و تکرار می‌کند (چراغ چشمک‌زن یا آلارم متناوب).<br>• <b>Week</b>: بر اساس ساعت مجازی شبیه‌ساز کار می‌کند. از «تنظیمات اجرا» یا زدن روی متن کنار دکمه‌ی «اجرا» می‌توانی سرعت ساعت را مثلاً روی «هر ثانیه یک دقیقه» بگذاری.',act:'<button data-a="exl" data-i="2">مثال چراغ چشمک‌زن</button><button data-a="exl" data-i="7">مثال تایمر هفتگی</button>'}
+ ],
+ industrial:[
+  {tag:'مدارهای صنعتی',h:'ستاره-مثلث و اینترلاک ایمنی',b:'در راه‌اندازی <b>ستاره-مثلث</b> موتور سه‌فاز، دو قانون حیاتی وجود دارد:<br>1) کنتاکتور اصلی (<code>Main</code>) و ستاره (<code>Star</code>) با هم وصل شوند.<br>2) بعد از زمان <code>T</code>، ابتدا <code>Star</code> قطع شود و سپس <code>Delta</code> وصل شود (در مدار واقعی اینترلاک مکانیکی و الکتریکی هم ضروری است تا اتصال کوتاه فازها رخ ندهد).<br>برای تمرین عملی، چالش «ستاره-مثلث» را باز کن و با «بررسی» خودکار تست کن.',act:'<button data-a="exl" data-i="4">مثال ستاره-مثلث</button><button data-a="chn" data-i="8">چالش ستاره-مثلث</button>'},
+  {tag:'سیگنال آنالوگ و هیسترزیس',h:'چرا در سنسور آنالوگ دو آستانه (On و Off) داریم؟',b:'مقدار <code>AI</code> در این شبیه‌ساز از <code>0</code> تا <code>1000</code> است. اگر برای روشن/خاموش کردن پمپ یا هیتر فقط یک عدد بگذاری، کوچک‌ترین لرزش یا نویز سنسور باعث روشن/خاموش شدن مداوم (چترینگ) می‌شود.<br>در بلوک <b>ATH</b> (آستانه‌ی آنالوگ) با <code>On</code> و <code>Off</code> (هیسترزیس) یک بازه‌ی امن ایجاد می‌کنی؛ و با <code>Gain</code> و <code>Offset</code> مقدار سنسور را به مقیاس دلخواه تبدیل می‌کنی (مثلاً منفی کردن <code>Gain</code> در مثال پمپ آب برای پر شدن مخزن).',act:'<button data-a="exl" data-i="6">مثال پمپ آب با سطح مخزن</button><button data-a="gd" data-t="ATH">راهنمای ATH</button>'}
+ ]
+};
+var curLTab='basics';
+function learnM(tab){if(tab)curLTab=tab;
+ var tabs='<div class="ltabs">'+LTABS.map(function(x){return'<button class="'+(x[0]===curLTab?'on':'')+'" data-a="ltab" data-lt="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+ var cards=(LESSONS[curLTab]||LESSONS.basics).map(function(item){
+  return'<div class="lbox"><span class="ltag">'+item.tag+'</span><b class="lh">'+item.h+'</b><p>'+item.b+'</p>'+(item.act?'<div class="ltry">'+item.act+'</div>':'')+'</div>'}).join('');
+ openM('آموزش PLC',tabs+cards+'<div class="row"><button data-a="gd">راهنمای همه‌ی بلوک‌ها</button><button data-a="cl">بستن</button></div>')}
+
 function pal(){var q=($('sq')?$('sq').value:'').trim().toLowerCase(),sqv=q;
  $('cats').innerHTML=C.map(function(c){return'<button class="'+(c[0]===cat&&!q?'on':'')+'" data-a="cat" data-c="'+c[0]+'">'+c[1]+'</button>'}).join('')+'<input id="sq" type="search" placeholder="🔍 جستجو" value="'+esc(sqv)+'" aria-label="جستجوی بلوک">';
  var list=q?Object.keys(T).filter(function(t){var d=T[t];return(d.s+' '+d.fa+' '+d.en+' '+t).toLowerCase().indexOf(q)>-1}):C.find(function(c){return c[0]===cat})[2];
@@ -449,7 +491,8 @@ document.addEventListener('input',function(e){if(e.target.id==='sq')pal()});
 function clockM(){var d=new Date(CL.st),p=function(n){return String(n).padStart(2,'0')},v=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());
  openM('ساعت شبیه‌ساز','<p>بلوک‌های تایمر هفتگی و سالانه از این ساعت مجازی استفاده می‌کنن. با هر بار زدن «اجرا» از زمان شروع شروع می‌شه.</p><label>زمان شروع</label><input type="datetime-local" id="cs" value="'+v+'"><label>سرعت</label><select id="cp">'+[1,10,60,600,3600,86400].map(function(s){return'<option value="'+s+'"'+(CL.spd===s?' selected':'')+'>'+(s===1?'واقعی (۱ برابر)':s===86400?'هر ثانیه یک روز':s===3600?'هر ثانیه یک ساعت':s===60?'هر ثانیه یک دقیقه':s+' برابر')+'</option>'}).join('')+'</select><div class="row"><button data-a="ca">اعمال</button><button data-a="cl">بستن</button></div>')}
 document.addEventListener('click',function(e){var bt=e.target.closest('[data-a]');if(!bt){hm();return}var a=bt.dataset.a;if(a!=='menu')hm();
- if(a==='run')setRun(run?0:1);else if(a==='un')undo();else if(a==='rd')redo();
+ if(a==='learn')learnM();else if(a==='ltab')learnM(bt.dataset.lt);
+ else if(a==='run')setRun(run?0:1);else if(a==='un')undo();else if(a==='rd')redo();
  else if(a==='zi')zoom(1.25);else if(a==='zo')zoom(.8);else if(a==='fit')fit();
  else if(a==='mm'){S.mm=S.mm?0:1;bt.classList.toggle('on',!!S.mm)}
  else if(a==='tg'){var p=$('tp');p.hidden=!p.hidden;bt.classList.toggle('on',!p.hidden);tl()}
@@ -497,7 +540,7 @@ function cleanPL(){PL.forEach(function(p){p.B=(p.B||[]).filter(function(b){retur
 function home(){cleanPL();var d=PL.slice().sort(function(a,b){return b.ts-a.ts}),last=d[0],nd=Object.keys(DONE).length,
  h='<div class="hero"><div class="lg">⚙️</div><h1>شبیه‌ساز PLC</h1><p>مدار بساز، سیم‌کشی کن و زنده تست کن<br>به سبک LOGO Soft Comfort</p></div>';
  if(last)h+='<button class="cont" data-a="op" data-i="'+last.id+'"><div class="pvw">'+pv(last)+'</div><div><small>ادامه‌ی کار</small><b>'+esc(last.name)+'</b></div></button>';
- h+='<div class="tl"><button data-a="np"><span>＋</span>پروژه‌ی جدید</button><button data-a="exs"><span>🔰</span>مثال‌ها</button><button data-a="chs"><span>🏆</span>چالش‌ها<small>'+nd+' از '+CH.length+' انجام شده</small></button><button data-a="gd"><span>📖</span>راهنمای بلوک‌ها</button></div><h2>پروژه‌های من</h2>';
+ h+='<div class="tl"><button data-a="np"><span>＋</span>پروژه‌ی جدید</button><button data-a="learn"><span>🎓</span>آموزش<small>مفاهیم دقیق و کاربردی PLC</small></button><button data-a="exs"><span>🔰</span>مثال‌ها</button><button data-a="chs"><span>🏆</span>چالش‌ها<small>'+nd+' از '+CH.length+' انجام شده</small></button><button data-a="gd" style="grid-column:1/-1"><span>📖</span>راهنمای بلوک‌ها</button></div><h2>پروژه‌های من</h2>';
  h+=d.length?'<div class="pg">'+d.map(function(p){return'<div class="pc"><button class="pcb" data-a="op" data-i="'+p.id+'"><div class="pvw">'+pv(p)+'</div><b>'+esc(p.name)+'</b><small>'+new Date(p.ts).toLocaleDateString('fa-IR')+'</small></button><button class="pm" data-a="pm" data-i="'+p.id+'" aria-label="گزینه‌ها">⋯</button></div>'}).join('')+'</div>':'<p class="em">هنوز پروژه‌ای نداری. یک پروژه‌ی جدید بساز یا از مثال‌ها شروع کن.</p>';
  $('home').innerHTML=h}
 function pmM(id){var p=PL.find(function(x){return x.id===id});if(!p)return;openM(p.name,'<div class="row"><button data-a="op" data-i="'+id+'">باز کردن</button><button data-a="ren" data-i="'+id+'">تغییر نام</button></div><div class="row"><button data-a="dp" data-i="'+id+'">تکثیر</button><button data-a="shp" data-i="'+id+'">اشتراک</button></div><div class="row"><button class="dg" data-a="dl" data-i="'+id+'">حذف</button><button data-a="cl">بستن</button></div>')}
