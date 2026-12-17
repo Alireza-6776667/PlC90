@@ -5,7 +5,6 @@
 <title>شبیه‌ساز PLC به سبک LOGO</title>
 <meta name="claude:search" content="A browser-based function block diagram editor and simulator modeled on Siemens LOGO Soft Comfort with about 45 blocks, a home page with projects, in the same groups: Co terminals, GF basic functions, SF timers, relays, counters and analog functions including weekly and yearly timers. Live simulation with timing diagram, search, built-in guide, undo and redo, zoom, examples and Structured Text export.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--bg:#dfe7f1;--card:#fff;--text:#14212b;--hint:#66778a;--acc:#1f6feb;--on:#1aa260;--wire:#9aa8b5;--line:#cfd7de;
 --gl:color-mix(in srgb,var(--card) 52%,transparent);--bd:color-mix(in srgb,var(--text) 10%,transparent);--hl:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.14);--bl:blur(22px) saturate(190%);--sh:0 10px 34px rgba(20,33,43,.14);
@@ -487,14 +486,15 @@ function cloudLoad(done){var t=cl0();if(!t)return done();try{t.CloudStorage.getI
 function curP(){return PL.find(function(p){return p.id===CUR})}
 function save(){var p=curP();if(p){p.B=B;p.W=W;p.nid=nid;p.ts=Date.now();savePL()}}
 function newP(name,d){var p={id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),name:name||('پروژه‌ی '+(PL.length+1)),ts:Date.now(),B:[],W:[],nid:1};if(d)Object.assign(p,d);PL.unshift(p);savePL();return p}
-function openP(id){var p=PL.find(function(x){return x.id===id});if(!p)return;setRun(0);CUR=id;B=p.B;W=p.W;nid=p.nid||99;U=[];RD=[];S.sel=[];S.sw=-1;S.pend=0;ub();go('ed');chCard()}
+function openP(id){cleanPL();var p=PL.find(function(x){return x.id===id});if(!p)return;setRun(0);CUR=id;B=p.B;W=p.W;nid=p.nid||99;U=[];RD=[];S.sel=[];S.sw=-1;S.pend=0;ub();go('ed');chCard()}
 function exProj(i){var e=EX[i],p=newP(e.n,{B:mkB(e.b),W:e.w.map(function(w){return{a:w[0],b:w[1],k:w[2]}})});p.nid=p.B.length+1;savePL();openP(p.id)}
 function go(v){VIEW=v;$('home').hidden=v!=='home';$('ed').hidden=v!=='ed';if(v==='home'){setRun(0);home()}else setTimeout(function(){fit();draw();insp()},0);try{if(TG)TG.BackButton[v==='ed'?'show':'hide']()}catch(e){}}
 function pv(p){var Q=p.B||[];if(!Q.length)return'<svg viewBox="0 0 100 60"></svg>';var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,m={};Q.forEach(function(b){var z=sz(b);m[b.id]=b;x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+z.w);y1=Math.max(y1,b.y+z.h)});
  var w=x1-x0+30,h=y1-y0+30,s='<svg viewBox="'+(x0-15)+' '+(y0-15)+' '+w+' '+h+'" preserveAspectRatio="xMidYMid meet">';
  (p.W||[]).forEach(function(k){var a=m[k.a],b=m[k.b];if(!a||!b)return;var u=pinO(a),v=pinI(b,k.k);s+='<path d="M'+u[0]+' '+u[1]+'C'+(u[0]+40)+' '+u[1]+','+(v[0]-40)+' '+v[1]+','+v[0]+' '+v[1]+'" fill="none" stroke="var(--wire)" stroke-width="4"/>'});
  Q.forEach(function(b){var z=sz(b);s+='<rect x="'+b.x+'" y="'+b.y+'" width="'+z.w+'" height="'+z.h+'" rx="8" fill="var(--card)" stroke="var(--hint)" stroke-width="3"/>'});return s+'</svg>'}
-function home(){var d=PL.slice().sort(function(a,b){return b.ts-a.ts}),last=d[0],nd=Object.keys(DONE).length,
+function cleanPL(){PL.forEach(function(p){p.B=(p.B||[]).filter(function(b){return b&&T[b.t]});var m={};p.B.forEach(function(b){m[b.id]=b});p.W=(p.W||[]).filter(function(w){return m[w.a]&&m[w.b]&&w.k<T[m[w.b].t].i.length})})}
+function home(){cleanPL();var d=PL.slice().sort(function(a,b){return b.ts-a.ts}),last=d[0],nd=Object.keys(DONE).length,
  h='<div class="hero"><div class="lg">⚙️</div><h1>شبیه‌ساز PLC</h1><p>مدار بساز، سیم‌کشی کن و زنده تست کن<br>به سبک LOGO Soft Comfort</p></div>';
  if(last)h+='<button class="cont" data-a="op" data-i="'+last.id+'"><div class="pvw">'+pv(last)+'</div><div><small>ادامه‌ی کار</small><b>'+esc(last.name)+'</b></div></button>';
  h+='<div class="tl"><button data-a="np"><span>＋</span>پروژه‌ی جدید</button><button data-a="exs"><span>🔰</span>مثال‌ها</button><button data-a="chs"><span>🏆</span>چالش‌ها<small>'+nd+' از '+CH.length+' انجام شده</small></button><button data-a="gd"><span>📖</span>راهنمای بلوک‌ها</button></div><h2>پروژه‌های من</h2>';
@@ -584,17 +584,22 @@ try{PL=JSON.parse(localStorage.getItem('plc-pl4')||'[]');if(!Array.isArray(PL))P
 if(!PL.length){try{var o0=JSON.parse(localStorage.getItem('plc-fbd3')||'null');if(o0&&o0.B&&o0.B.length&&o0.B.every(function(b){return T[b.t]})){PL=[{id:'p0',name:'پروژه‌ی قبلی',ts:Date.now(),B:o0.B,W:o0.W||[],nid:o0.nid||99}];savePL()}}catch(e){}}
 if(!PL.length){var ex0=EX[0];PL=[{id:'p1',name:ex0.n,ts:Date.now(),B:mkB(ex0.b),W:ex0.w.map(function(w){return{a:w[0],b:w[1],k:w[2]}}),nid:ex0.b.length+1}];savePL()}
 go('home');
-(function(){var q=null;try{q=new URLSearchParams(location.search).get('p')||(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.start_param)}catch(e){}
- if(q&&q.length>5)dec(q).then(function(o){if(!o||!Array.isArray(o.B)||!Array.isArray(o.W)||!o.B.every(function(b){return T[b.t]}))throw 0;var p=newP((o.n||'پروژه')+' (دریافتی)',{B:o.B,W:o.W,nid:o.B.length+50});try{history.replaceState(null,'',location.pathname)}catch(e){}openP(p.id);toast('پروژه‌ی دریافتی باز شد')}).catch(function(){toast('لینک معتبر نیست')})})();
+var impDone=0;
+function impParam(){if(impDone)return;var q=null;try{q=new URLSearchParams(location.search).get('p')||(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.start_param)}catch(e){}
+ if(!q||q.length<6)return;impDone=1;dec(q).then(function(o){if(!o||!Array.isArray(o.B)||!Array.isArray(o.W)||!o.B.every(function(b){return T[b.t]}))throw 0;var p=newP((o.n||'پروژه')+' (دریافتی)',{B:o.B,W:o.W,nid:o.B.length+50});try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}openP(p.id);toast('پروژه‌ی دریافتی باز شد')}).catch(function(){toast('لینک معتبر نیست')})}
+impParam();
 cloudLoad(function(){if(VIEW==='home')home()});
 
-var TG=window.Telegram&&window.Telegram.WebApp;
-if(TG){var trr=function(f){try{f()}catch(e){}};
+var TG,tgDone=0;
+function tgBoot(){TG=window.Telegram&&window.Telegram.WebApp;if(!TG||tgDone)return;tgDone=1;var trr=function(f){try{f()}catch(e){}};
  trr(function(){TG.ready()});trr(function(){TG.expand()});trr(function(){TG.disableVerticalSwipes()});
  var ap=function(){trr(function(){document.documentElement.setAttribute('data-theme',TG.colorScheme==='dark'?'dark':'light')});trr(function(){var c=getComputedStyle(document.documentElement).getPropertyValue('--card').trim();TG.setHeaderColor(c);TG.setBackgroundColor(c);TG.setBottomBarColor(c)})};
  ap();trr(function(){TG.onEvent('themeChanged',ap)});
  trr(function(){TG.BackButton.onClick(function(){if(!$('md').hidden)$('md').hidden=true;else if(VIEW==='ed'){save();go('home')}})});
- ['safeAreaChanged','contentSafeAreaChanged','viewportChanged'].forEach(function(n){trr(function(){TG.onEvent(n,function(){tl()})})})}
+ ['safeAreaChanged','contentSafeAreaChanged','viewportChanged'].forEach(function(n){trr(function(){TG.onEvent(n,function(){tl()})})});
+ trr(function(){TG.BackButton[VIEW==='ed'?'show':'hide']()});
+ cloudLoad(function(){if(VIEW==='home')home()});impParam()}
+(function(){if(window.Telegram&&window.Telegram.WebApp){tgBoot();return}var sc=document.createElement('script');sc.src='https://telegram.org/js/telegram-web-app.js';sc.async=true;sc.onload=tgBoot;document.head.appendChild(sc)})();
 </script>
 </body>
 </html>
