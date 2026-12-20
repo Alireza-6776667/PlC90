@@ -80,4 +80,24 @@
     var o = NATIVE.call(JSON, s, reviver);
     try { return walk(o); } catch (e) { return null; }  // unsafe data is dropped
   };
+
+  /* Decompression cap: a tiny compressed link can expand to gigabytes
+     ("zip bomb"). We wrap DecompressionStream so the output stops with an
+     error once it passes MAX_INFLATED bytes. The app's dec() then fails
+     and shows "link is not valid". */
+  var MAX_INFLATED = 1000000;
+  var NativeDS = window.DecompressionStream;
+  if (NativeDS && typeof TransformStream !== 'undefined') {
+    window.DecompressionStream = function (format) {
+      var ds = new NativeDS(format), total = 0;
+      var cap = new TransformStream({
+        transform: function (chunk, ctl) {
+          total += chunk.byteLength;
+          if (total > MAX_INFLATED) ctl.error(new Error('too large'));
+          else ctl.enqueue(chunk);
+        }
+      });
+      return { writable: ds.writable, readable: ds.readable.pipeThrough(cap) };
+    };
+  }
 })();
