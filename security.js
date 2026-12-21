@@ -101,3 +101,18 @@
     };
   }
 })();
+
+/* Theme loader: hide the page until theme.js has applied the design
+   (at most 1.5 s, so a failed load never leaves a blank screen). */
+(function () {
+  var h = document.createElement('style');
+  h.id = 'th0';
+  h.textContent = 'html{visibility:hidden}';
+  document.head.appendChild(h);
+  var reveal = function () { var e = document.getElementById('th0'); if (e) e.remove(); };
+  var s = document.createElement('script');
+  s.src = 'theme.js';
+  s.onerror = reveal;
+  document.head.appendChild(s);
+  setTimeout(reveal, 1500);
+})();
