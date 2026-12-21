@@ -6,17 +6,16 @@
 <meta name="claude:search" content="A browser-based function block diagram editor and simulator modeled on Siemens LOGO Soft Comfort with about 45 blocks, a home page with projects, in the same groups: Co terminals, GF basic functions, SF timers, relays, counters and analog functions including weekly and yearly timers. Live simulation with timing diagram, search, built-in guide, undo and redo, zoom, examples and Structured Text export.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#dfe7f1;--card:#fff;--text:#14212b;--hint:#66778a;--acc:#1f6feb;--on:#1aa260;--wire:#9aa8b5;--line:#cfd7de;
+:root{--bg:#e3e6ee;--card:#fbfbfd;--text:#1a2036;--hint:#68708a;--acc:#2b4fc9;--on:#0a8a78;--wire:#a1a9bf;--line:#d2d7e4;--w1:#ece2f2;--w2:#d3e6ee;--lt:color-mix(in srgb,var(--text) 4.5%,transparent);
 --gl:color-mix(in srgb,var(--card) 52%,transparent);--bd:color-mix(in srgb,var(--text) 10%,transparent);--hl:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.14);--bl:blur(22px) saturate(190%);--sh:0 10px 34px rgba(20,33,43,.14);
 box-sizing:border-box;padding-top:calc(var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));padding-bottom:calc(var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom,0px)) + var(--tg-content-safe-area-inset-bottom,0px))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b121a;--card:#1a2631;--text:#e6edf3;--hint:#8a9bab;--acc:#58a6ff;--on:#3ddc84;--wire:#4b5b69;--line:#2a3945;--hl:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04);--sh:0 10px 34px rgba(0,0,0,.4);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b121a;--card:#1a2631;--text:#e6edf3;--hint:#8a9bab;--acc:#58a6ff;--on:#3ddc84;--wire:#4b5b69;--line:#2a3945;--hl:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04);--sh:0 10px 34px rgba(0,0,0,.4);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1322;--card:#192039;--text:#e8ebf5;--hint:#8f99b8;--acc:#8aa8ff;--on:#14a58b;--wire:#4a5578;--line:#2a3354;--w1:#1f318073;--w2:#3a2a6a59;--hl:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04);--sh:0 10px 34px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1322;--card:#192039;--text:#e8ebf5;--hint:#8f99b8;--acc:#8aa8ff;--on:#14a58b;--wire:#4a5578;--line:#2a3354;--w1:#1f318073;--w2:#3a2a6a59;--hl:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04);--sh:0 10px 34px rgba(0,0,0,.4);color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{height:100%;overscroll-behavior:none;background:var(--bg)}
 body{margin:0;height:100%;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none}
-body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(40% 32% at 15% 10%,color-mix(in srgb,var(--acc) 38%,transparent),transparent),radial-gradient(36% 30% at 90% 35%,color-mix(in srgb,var(--on) 30%,transparent),transparent),radial-gradient(44% 34% at 25% 95%,color-mix(in srgb,#9b6bff 26%,transparent),transparent);animation:dr 24s ease-in-out infinite alternate}
-@keyframes dr{to{transform:translate(3%,2%) scale(1.06)}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 45% at 0% 0%,var(--w1),transparent),radial-gradient(55% 45% at 100% 100%,var(--w2),transparent),repeating-linear-gradient(45deg,transparent 0 31px,var(--lt) 31px 32px),repeating-linear-gradient(-45deg,transparent 0 31px,var(--lt) 31px 32px)}
 button{font:inherit;font-size:13px;color:var(--text);background:var(--gl);-webkit-backdrop-filter:var(--bl);backdrop-filter:var(--bl);border:1px solid var(--bd);box-shadow:var(--hl),0 2px 10px rgba(0,0,0,.06);border-radius:999px;padding:8px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .4s cubic-bezier(.2,.9,.3,1.35),box-shadow .3s,background .3s}
 button:active{transform:scale(.93)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -24,6 +23,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #home{flex:1;overflow:auto;padding:18px 16px 32px;max-width:720px;width:100%;margin-inline:auto}
 .hero{text-align:center;padding:14px 0 18px}
 .hero .lg{width:68px;height:68px;margin:0 auto 10px;border-radius:22px;display:grid;place-items:center;font-size:34px;background:var(--gl);-webkit-backdrop-filter:var(--bl);backdrop-filter:var(--bl);border:1px solid var(--bd);box-shadow:var(--hl),var(--sh)}
+.hero .lg svg{width:38px;height:38px;stroke:var(--acc)}
 .hero h1{font-size:26px;margin:0 0 6px;font-weight:800}
 .hero p{margin:0;color:var(--hint);font-size:14px;line-height:1.8}
 .cont{display:flex;align-items:center;gap:14px;width:100%;text-align:start;border-radius:26px;padding:12px 14px;margin-bottom:12px;box-shadow:var(--hl),var(--sh)}
@@ -143,17 +143,17 @@ g[data-b]{cursor:grab}
 <div id="tp"><canvas id="tc"></canvas></div>
 </div>
 <div id="mn" hidden>
-<button data-a="exs">🔰 مثال‌های آماده</button>
-<button data-a="chs">🏆 چالش‌ها</button>
-<button data-a="stp">⏭ یک سیکل جلو</button>
-<button data-a="lay">🧭 چیدمان خودکار</button>
-<button data-a="aw" id="awb">🔗 وصل خودکار: روشن</button>
-<button data-a="png">🖼 خروجی تصویر</button>
-<button data-a="shr">📤 اشتراک‌گذاری</button>
-<button data-a="code">📄 کد Structured Text</button>
-<button data-a="io">💾 ذخیره و بازیابی متنی</button>
-<button data-a="clk">⚙️ تنظیمات اجرا</button>
-<button class="dg" data-a="clr">🧹 پاک‌کردن صفحه</button>
+<button data-a="exs">مثال‌های آماده</button>
+<button data-a="chs">چالش‌ها</button>
+<button data-a="stp">یک سیکل جلو</button>
+<button data-a="lay">چیدمان خودکار</button>
+<button data-a="aw" id="awb">وصل خودکار: روشن</button>
+<button data-a="png">خروجی تصویر</button>
+<button data-a="shr">اشتراک‌گذاری</button>
+<button data-a="code">کد Structured Text</button>
+<button data-a="io">ذخیره و بازیابی متنی</button>
+<button data-a="clk">تنظیمات اجرا</button>
+<button class="dg" data-a="clr">پاک‌کردن صفحه</button>
 </div>
 <div id="md" hidden><div class="mb"><h2 id="mt"></h2><div id="mc"></div></div></div>
 <div id="ts"></div>
@@ -315,7 +315,7 @@ function draw(){var s='';
 function view(){vp.setAttribute('transform','translate('+V.x+' '+V.y+') scale('+V.z+')');ws.style.backgroundSize=(20*V.z)+'px '+(20*V.z)+'px';ws.style.backgroundPosition=V.x+'px '+V.y+'px'}
 var DN=['ش','ی','د','س','چ','پ','ج'],DI=[6,0,1,2,3,4,5];
 function insp(){var e=$('insp'),n=S.sel.length,h='';
- if(S.sw>=0)h='<span>سیم انتخاب شده</span><span class="sp"></span><button class="dg" data-a="del">🗑 حذف</button>';
+ if(S.sw>=0)h='<span>سیم انتخاب شده</span><span class="sp"></span><button class="dg" data-a="del">حذف</button>';
  else if(n===1&&get(S.sel[0])){var b=get(S.sel[0]),d=T[b.t];
   h='<div class="hl"><b>'+d.s+'</b><span>'+d.fa+': '+d.d+'</span><button data-a="gd" data-t="'+b.t+'">راهنمای کامل</button></div>';
   if(NP[b.t]!=null||b.t==='NOTE')h+='<label>نام <input type="text" data-f="n" maxlength="'+(b.t==='NOTE'?40:12)+'" value="'+esc(b.n)+'"></label>';
@@ -325,8 +325,8 @@ function insp(){var e=$('insp'),n=S.sel.length,h='';
    else if(p.kind==='days')h+='<div class="dys">'+DI.map(function(di,j){return'<label><input type="checkbox" data-f="d:'+di+'"'+(v[di]?' checked':'')+'>'+DN[j]+'</label>'}).join('')+'</div>';
    else h+='<label>'+p.l+' <input type="number" data-f="p:'+p.k+'" min="'+p.mn+'"'+(p.mx!=null?' max="'+p.mx+'"':'')+' step="'+p.st+'" value="'+v+'"></label>'});
   if(b.t==='AIN')h+='<label>مقدار <input type="range" min="0" max="1000" data-f="v" value="'+(b.v||0)+'"></label>';
-  h+='<span class="sp"></span><button data-a="dup">⧉ تکثیر</button><button class="dg" data-a="del">🗑 حذف</button>'}
- else if(n>1)h='<span>'+n+' بلوک انتخاب شده</span><span class="sp"></span><button data-a="dup">⧉ تکثیر</button><button class="dg" data-a="del">🗑 حذف</button>';
+  h+='<span class="sp"></span><button data-a="dup">تکثیر</button><button class="dg" data-a="del">حذف</button>'}
+ else if(n>1)h='<span>'+n+' بلوک انتخاب شده</span><span class="sp"></span><button data-a="dup">تکثیر</button><button class="dg" data-a="del">حذف</button>';
  e.hidden=!h;e.innerHTML=h;tl()}
 $('insp').addEventListener('input',function(e){var f=e.target.dataset.f,b=get(S.sel[0]);if(!b||!f)return;
  if(f!=='v'&&!S.dirty){hist();S.dirty=1}
@@ -441,7 +441,7 @@ function guide(open){var h='<p>بلوک‌ها همون گروه‌بندی LOGO
   return'<details id="g-'+t+'"'+(t===open?' open':'')+'><summary><b>'+d.s+'</b> · '+d.fa+'</summary><div><i style="color:var(--hint)">'+d.en+'</i><br>'+d.d+'<br>'+d.h+pn+pr+(d.tt?'<div class="tt">'+d.tt+'</div>':'')+'</div></details>'}).join('')});
  openM('راهنمای بلوک‌ها',h+'<div class="row"><button data-a="cl">بستن</button></div>');if(open){var e=$('g-'+open);if(e&&e.scrollIntoView)e.scrollIntoView()}}
 function pal(){var q=($('sq')?$('sq').value:'').trim().toLowerCase(),sqv=q;
- $('cats').innerHTML=C.map(function(c){return'<button class="'+(c[0]===cat&&!q?'on':'')+'" data-a="cat" data-c="'+c[0]+'">'+c[1]+'</button>'}).join('')+'<input id="sq" type="search" placeholder="🔍 جستجو" value="'+esc(sqv)+'" aria-label="جستجوی بلوک">';
+ $('cats').innerHTML=C.map(function(c){return'<button class="'+(c[0]===cat&&!q?'on':'')+'" data-a="cat" data-c="'+c[0]+'">'+c[1]+'</button>'}).join('')+'<input id="sq" type="search" placeholder="جستجو" value="'+esc(sqv)+'" aria-label="جستجوی بلوک">';
  var list=q?Object.keys(T).filter(function(t){var d=T[t];return(d.s+' '+d.fa+' '+d.en+' '+t).toLowerCase().indexOf(q)>-1}):C.find(function(c){return c[0]===cat})[2];
  $('chips').innerHTML=list.length?list.map(function(t){return'<button data-a="add" data-t="'+t+'" title="'+T[t].fa+': '+T[t].d+'">'+T[t].s+'</button>'}).join(''):'<span class="none">بلوکی پیدا نشد</span>';
  if(q){var s=$('sq');s.focus();s.setSelectionRange(q.length,q.length)}}
@@ -495,16 +495,16 @@ function pv(p){var Q=p.B||[];if(!Q.length)return'<svg viewBox="0 0 100 60"></svg
  Q.forEach(function(b){var z=sz(b);s+='<rect x="'+b.x+'" y="'+b.y+'" width="'+z.w+'" height="'+z.h+'" rx="8" fill="var(--card)" stroke="var(--hint)" stroke-width="3"/>'});return s+'</svg>'}
 function cleanPL(){PL.forEach(function(p){p.B=(p.B||[]).filter(function(b){return b&&T[b.t]});var m={};p.B.forEach(function(b){m[b.id]=b});p.W=(p.W||[]).filter(function(w){return m[w.a]&&m[w.b]&&w.k<T[m[w.b].t].i.length})})}
 function home(){cleanPL();var d=PL.slice().sort(function(a,b){return b.ts-a.ts}),last=d[0],nd=Object.keys(DONE).length,
- h='<div class="hero"><div class="lg">⚙️</div><h1>شبیه‌ساز PLC</h1><p>مدار بساز، سیم‌کشی کن و زنده تست کن<br>به سبک LOGO Soft Comfort</p></div>';
+ h='<div class="hero"><div class="lg"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 24h8M36 24h8"/><rect x="12" y="13" width="24" height="22" rx="5"/><circle cx="28" cy="24" r="3.6" fill="var(--on)" stroke="none"/></svg></div><h1>شبیه‌ساز PLC</h1><p>مدار بساز، سیم‌کشی کن و زنده تست کن<br>به سبک LOGO Soft Comfort</p></div>';
  if(last)h+='<button class="cont" data-a="op" data-i="'+last.id+'"><div class="pvw">'+pv(last)+'</div><div><small>ادامه‌ی کار</small><b>'+esc(last.name)+'</b></div></button>';
- h+='<div class="tl"><button data-a="np"><span>＋</span>پروژه‌ی جدید</button><button data-a="exs"><span>🔰</span>مثال‌ها</button><button data-a="chs"><span>🏆</span>چالش‌ها<small>'+nd+' از '+CH.length+' انجام شده</small></button><button data-a="gd"><span>📖</span>راهنمای بلوک‌ها</button></div><h2>پروژه‌های من</h2>';
+ h+='<div class="tl"><button data-a="np">پروژه‌ی جدید</button><button data-a="exs">مثال‌ها</button><button data-a="chs">چالش‌ها<small>'+nd+' از '+CH.length+' انجام شده</small></button><button data-a="gd">راهنمای بلوک‌ها</button></div><h2>پروژه‌های من</h2>';
  h+=d.length?'<div class="pg">'+d.map(function(p){return'<div class="pc"><button class="pcb" data-a="op" data-i="'+p.id+'"><div class="pvw">'+pv(p)+'</div><b>'+esc(p.name)+'</b><small>'+new Date(p.ts).toLocaleDateString('fa-IR')+'</small></button><button class="pm" data-a="pm" data-i="'+p.id+'" aria-label="گزینه‌ها">⋯</button></div>'}).join('')+'</div>':'<p class="em">هنوز پروژه‌ای نداری. یک پروژه‌ی جدید بساز یا از مثال‌ها شروع کن.</p>';
  $('home').innerHTML=h}
 function pmM(id){var p=PL.find(function(x){return x.id===id});if(!p)return;openM(p.name,'<div class="row"><button data-a="op" data-i="'+id+'">باز کردن</button><button data-a="ren" data-i="'+id+'">تغییر نام</button></div><div class="row"><button data-a="dp" data-i="'+id+'">تکثیر</button><button data-a="shp" data-i="'+id+'">اشتراک</button></div><div class="row"><button class="dg" data-a="dl" data-i="'+id+'">حذف</button><button data-a="cl">بستن</button></div>')}
-function chs(){openM('چالش‌ها','<p>یک چالش انتخاب کن؛ ورودی و خروجی‌ها آماده می‌شن و خودت مدار رو می‌سازی. با «بررسی» نتیجه خودکار چک می‌شه.</p>'+CH.map(function(c,i){return'<button class="ex" data-a="chn" data-i="'+i+'">'+(DONE[i]?'✅ ':'⬜ ')+c.n+'<small>'+c.d+'</small></button>'}).join('')+'<div class="row"><button data-a="cl">بستن</button></div>')}
+function chs(){openM('چالش‌ها','<p>یک چالش انتخاب کن؛ ورودی و خروجی‌ها آماده می‌شن و خودت مدار رو می‌سازی. با «بررسی» نتیجه خودکار چک می‌شه.</p>'+CH.map(function(c,i){return'<button class="ex" data-a="chn" data-i="'+i+'">'+(DONE[i]?'✓ ':'')+c.n+'<small>'+c.d+'</small></button>'}).join('')+'<div class="row"><button data-a="cl">بستن</button></div>')}
 function startCh(i){var c=CH[i],n=0,m=0,bs=[];c.io.forEach(function(x){var k=x[0]==='IN',b={id:bs.length+1,t:x[0],x:k?30:540,y:40+(k?n++:m++)*90,n:x[1]};if(k)b.v=0;bs.push(b)});var p=newP(c.n,{B:bs,W:[],nid:bs.length+1,ch:i});openP(p.id)}
-function chCard(){var p=curP(),e=$('chc');if(!p||p.ch==null){e.hidden=true;return}var c=CH[p.ch];e.hidden=false;e.innerHTML='<b>🏆 '+c.n+'</b><span>'+c.d+'</span><span>نام ورودی‌ها و خروجی‌ها رو عوض نکن.</span><div class="r"><button class="pr" data-a="chk">بررسی</button><button data-a="chx">بستن</button></div><div id="chr"></div>'}
-function runCh(c){var sv={R:R,H:H,v:B.map(function(b){return b.v}),ms:CL.ms},res={ok:1,msg:'عالیه! همه‌ی حالت‌ها درست بود. 🎉'},by=function(n){return B.find(function(b){return b.n===n})},k,j,t;R={};H={};
+function chCard(){var p=curP(),e=$('chc');if(!p||p.ch==null){e.hidden=true;return}var c=CH[p.ch];e.hidden=false;e.innerHTML='<b>'+c.n+'</b><span>'+c.d+'</span><span>نام ورودی‌ها و خروجی‌ها رو عوض نکن.</span><div class="r"><button class="pr" data-a="chk">بررسی</button><button data-a="chx">بستن</button></div><div id="chr"></div>'}
+function runCh(c){var sv={R:R,H:H,v:B.map(function(b){return b.v}),ms:CL.ms},res={ok:1,msg:'عالیه! همه‌ی حالت‌ها درست بود.'},by=function(n){return B.find(function(b){return b.n===n})},k,j,t;R={};H={};
  for(k=0;k<c.st.length&&res.ok;k++){var s=c.st[k],ks=Object.keys(s[0]),es=Object.keys(s[2]);
   for(j=0;j<ks.length;j++){var b=by(ks[j]);if(!b||!isKey(b.t)){res={ok:0,msg:'ورودی «'+ks[j]+'» پیدا نشد؛ یک بلوک I با همین نام بذار.'};break}b.v=s[0][ks[j]]}
   if(!res.ok)break;for(t=0;t<Math.round(s[1]/.05);t++)scan(.05);
@@ -572,14 +572,14 @@ document.addEventListener('click',function(e){var bt=e.target.closest('[data-a]'
  else if(a==='sp'){fetch(LASTPNG).then(function(r){return r.blob()}).then(function(bl){var f=new File([bl],'plc-diagram.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]});toast('تصویر رو نگه دار و ذخیره کن')}).catch(function(){toast('تصویر رو نگه دار و ذخیره کن')})}
  else if(a==='stp'){if(!run){scan(.05*SET.spd);draw();tl()}}
  else if(a==='lay')autoLayout();
- else if(a==='aw'){SET.auto=SET.auto?0:1;saveSet();$('awb').textContent='🔗 وصل خودکار: '+(SET.auto?'روشن':'خاموش')}
+ else if(a==='aw'){SET.auto=SET.auto?0:1;saveSet();$('awb').textContent='وصل خودکار: '+(SET.auto?'روشن':'خاموش')}
  else if(a==='tx'){SET.tut=1;saveSet();$('tut').hidden=true}
- else if(a==='chk'){var c=CH[curP().ch],r=runCh(c);$('chr').textContent=(r.ok?'✅ ':'❌ ')+r.msg;if(r.ok){DONE[curP().ch]=1;try{localStorage.setItem('plc-done',JSON.stringify(DONE))}catch(x){}}}
+ else if(a==='chk'){var c=CH[curP().ch],r=runCh(c);$('chr').textContent=(r.ok?'✓ ':'✕ ')+r.msg;if(r.ok){DONE[curP().ch]=1;try{localStorage.setItem('plc-done',JSON.stringify(DONE))}catch(x){}}}
  else if(a==='chx'){var cu=curP();if(cu){delete cu.ch;savePL()}$('chc').hidden=true}});
 
 pal();ub();
 if(window.innerWidth<700){$('tp').hidden=true;$('tg').classList.remove('on')}
-$('awb').textContent='🔗 وصل خودکار: '+(SET.auto?'روشن':'خاموش');
+$('awb').textContent='وصل خودکار: '+(SET.auto?'روشن':'خاموش');
 try{PL=JSON.parse(localStorage.getItem('plc-pl4')||'[]');if(!Array.isArray(PL))PL=[]}catch(e){PL=[]}
 if(!PL.length){try{var o0=JSON.parse(localStorage.getItem('plc-fbd3')||'null');if(o0&&o0.B&&o0.B.length&&o0.B.every(function(b){return T[b.t]})){PL=[{id:'p0',name:'پروژه‌ی قبلی',ts:Date.now(),B:o0.B,W:o0.W||[],nid:o0.nid||99}];savePL()}}catch(e){}}
 if(!PL.length){var ex0=EX[0];PL=[{id:'p1',name:ex0.n,ts:Date.now(),B:mkB(ex0.b),W:ex0.w.map(function(w){return{a:w[0],b:w[1],k:w[2]}}),nid:ex0.b.length+1}];savePL()}
